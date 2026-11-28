@@ -11,21 +11,6 @@ import json
 from django.http import JsonResponse
 from .models import Game, ChessTactic
 
-
-def chess_board_view(request):
-    white_tactics = ChessTactic.objects.filter(color='white')
-    black_tactics = ChessTactic.objects.filter(color='black')
-    
-    return render(
-        request, 
-        'board.html', 
-        {
-            'white_tactics': white_tactics, 
-            'black_tactics': black_tactics
-        }
-    )
-
-
 def update_game(request, game_id):
   if request.method == 'POST':
     data = json.loads(request.body)
@@ -100,10 +85,30 @@ def chess_board_view(request):
     white_tactics = ChessTactic.objects.filter(color='white')
     black_tactics = ChessTactic.objects.filter(color='black')
 
+    if request.user.is_authenticated and hasattr(request.user, 'userprofile'):
+        profile = request.user.userprofile
+        move_highlight_color = profile.move_highlight_color
+        completed_move_color = profile.completed_move_color
+    else:
+        move_highlight_color = UserProfile._meta.get_field('move_highlight_color').default
+        completed_move_color = UserProfile._meta.get_field('completed_move_color').default
+
     context = {
         'white_tactics': white_tactics, 
-        'black_tactics': black_tactics
+        'black_tactics': black_tactics,
+        'move_highlight_color': move_highlight_color,
+        'completed_move_color': completed_move_color
     }
     return render(request, 'board.html', context)
+
+@login_required
+def reset_board_colors(request):
+    if request.method == "POST":
+        profile = request.user.userprofile
+        profile.completed_move_color = '#76cc26'
+        profile.move_highlight_color = '#76cc26' 
+        profile.save()
+        return JsonResponse({'status': 'ok'})
+    return JsonResponse({'status': 'error'}, status=400)
 # CAP
 # 5455

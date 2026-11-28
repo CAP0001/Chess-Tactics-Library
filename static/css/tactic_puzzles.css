@@ -191,7 +191,7 @@ body.light-theme, html.light-theme {
 }
 
 .chess-move-item:hover {
-    background-color: rgba(139, 92, 246, 0.2);
+    background-color: rgba(0, 0, 0, 0.2);
 }
 
 .chess-move-active {
@@ -201,7 +201,7 @@ body.light-theme, html.light-theme {
 
 /* --- Подсветки и интерактивные элементы --- */
 .highlight-selected {
-    background-color: rgba(0, 0, 0, 0.12) !important;
+    background-color: var(--last-move-color) !important;
 }
 
 .highlight-last-move {
@@ -239,7 +239,6 @@ body.light-theme, html.light-theme {
     opacity: 0.85;
 }
 
-/* Убираем фоновую заливку клетки при взятии фигуры, оставляя только кольцо */
 .square-55d63.hint-capture {
     background-color: transparent !important;
 }
