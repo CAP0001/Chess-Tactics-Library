@@ -6,8 +6,6 @@
     --scroll-bg: rgba(0, 0, 0, 0.2);
     --move-num-color: #95a5a6;
     --accent-line: #8b5cf6; 
-    --last-move-color: #76cc26; 
-    --hint-color: #e74c3c;      
     --last-move-opacity: 0.42; 
 }
 
@@ -237,8 +235,4 @@ body.light-theme, html.light-theme {
     pointer-events: none;
     z-index: 20;
     opacity: 0.85;
-}
-
-.square-55d63.hint-capture {
-    background-color: transparent !important;
 }

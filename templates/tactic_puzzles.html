@@ -7,8 +7,8 @@
 <!-- Динамические цвета из профиля пользователя -->
 <style>
     :root {
-        --last-move-color: {{ request.user.profile.completed_move_color|default:'#5eff24' }};
-        --hint-color: {{ request.user.profile.move_highlight_color|default:'#5eff24' }};
+        --last-move-color: {{ user_profile.completed_move_color|default:'#76cc26' }};
+        --hint-color: {{ user_profile.move_highlight_color|default:'#8b5cf6' }};
     }
 </style>
 

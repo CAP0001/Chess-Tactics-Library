@@ -11,7 +11,6 @@ class UserProfile(models.Model): # Убедитесь, что класс наз�
     avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
     move_highlight_color = models.CharField(max_length=7, default='#76cc26')
     completed_move_color = models.CharField(max_length=7, default='#76cc26')
-    hint_move_color = models.CharField(max_length=7, default='#76cc26')
 
     def __str__(self):
         return self.user.username
