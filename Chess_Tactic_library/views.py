@@ -81,6 +81,14 @@ class TacticPuzzlesView(DetailView):
     template_name = 'tactic_puzzles.html'
     context_object_name = 'puzzle'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.request.user.is_authenticated:
+            user_profile, _ = UserProfile.objects.get_or_create(user=self.request.user)
+            context['user_profile'] = user_profile
+        else:
+            context['user_profile'] = None
+        return context
 def chess_board_view(request):
     white_tactics = ChessTactic.objects.filter(color='white')
     black_tactics = ChessTactic.objects.filter(color='black')
