@@ -3,10 +3,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!config) return;
     const solutionMoves = config.solutionMoves || [];
     const initialFen = config.fen || 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-    
+    const boardOrientation = config.color === 'black' ? 'black' : 'white';
+
     const moveSound = new Audio('https://images.chesscomfiles.com/chess-themes/sounds/standard/move-self.mp3');
     const captureSound = new Audio('https://images.chesscomfiles.com/chess-themes/sounds/standard/capture.mp3');
-    
+
     // Проверяем сохраненные решения при загрузке
     document.querySelectorAll('.puzzle-square-indicator').forEach(el => {
         const href = el.getAttribute('href');
@@ -53,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (prevBtn) {
         prevBtn.innerText = '🔄 Сбросить';
-        prevBtn.onclick = function() {
+        prevBtn.onclick = function () {
             game.load(initialFen);
             currentStepIndex = 0;
             isPuzzleSolved = false;
@@ -71,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     renderPlayedMoves([]);
-    
+
     function highlightSquare(square) {
         const $square = $('#board .square-' + square);
         $square.addClass('highlight-selected');
@@ -84,12 +85,13 @@ document.addEventListener('DOMContentLoaded', function () {
     function showHintsForSquare(square) {
         removeHighlights();
         selectedSquare = square;
-        
+        highlightSquare(square);
+
         const moves = game.moves({ square: square, verbose: true });
         moves.forEach(m => {
             const $targetSquare = $('#board .square-' + m.to);
             const targetPiece = game.get(m.to);
-            
+
             if (targetPiece) {
                 $targetSquare.addClass('hint-capture');
             } else {
@@ -146,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             setTimeout(() => {
                 processPlayerMove(move);
-            }, 200); 
+            }, 200);
 
             selectedSquare = null;
             removeHighlights();
@@ -176,8 +178,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const cleanExpected = expectedMoveStr ? expectedMoveStr.replace(/[+#!?]/g, '') : '';
 
         const isCorrect = (
-            move.san === expectedMoveStr || 
-            (move.from + move.to) === expectedMoveStr || 
+            move.san === expectedMoveStr ||
+            (move.from + move.to) === expectedMoveStr ||
             cleanMoveSan === cleanExpected ||
             move.to === expectedMoveStr
         );
@@ -185,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isCorrect) {
             playMoveSound(move);
             currentStepIndex++;
-            
+
             updateLastMoveHighlight(move.from, move.to);
 
             renderPlayedMoves(solutionMoves.slice(0, currentStepIndex));
@@ -201,9 +203,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     statusBanner.innerText = '🎉 Задача успешно решена!';
                     statusBanner.style.color = '#4CAF50';
                 }
-                
+
                 localStorage.setItem('puzzle_solved_' + window.location.pathname, 'true');
-                
+
                 const activeSquareIndicator = document.querySelector('.puzzle-square-indicator.current-puzzle');
                 if (activeSquareIndicator) {
                     activeSquareIndicator.style.backgroundColor = '#4CAF50';
@@ -215,17 +217,17 @@ document.addEventListener('DOMContentLoaded', function () {
             setTimeout(() => {
                 const opponentMoveStr = solutionMoves[currentStepIndex];
                 const computerMove = game.move(opponentMoveStr);
-                
+
                 if (computerMove) {
                     playMoveSound(computerMove);
                     board.position(game.fen(), true);
-                    
+
                     setTimeout(() => {
                         updateLastMoveHighlight(computerMove.from, computerMove.to);
                     }, 250);
-                    
+
                     currentStepIndex++;
-                    
+
                     renderPlayedMoves(solutionMoves.slice(0, currentStepIndex));
                     updateState();
 
@@ -287,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let html = '';
         let moveNum = 1;
         let isBlackStart = initialFen.split(' ')[1] === 'b';
-        
+
         let listIdx = 0;
         if (isBlackStart) {
             let bMove = playedList[0];
@@ -316,9 +318,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const board = Chessboard('board', {
         draggable: true,
         position: initialFen,
+        orientation: boardOrientation,
         width: 720,
         pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
-        onDragStart: function(source, piece) {
+        onDragStart: function (source, piece) {
             if (isPuzzleSolved) return false;
             const turn = game.turn();
             if ((turn === 'w' && piece.search(/^b/) !== -1) || (turn === 'b' && piece.search(/^w/) !== -1)) {
@@ -328,12 +331,12 @@ document.addEventListener('DOMContentLoaded', function () {
             showHintsForSquare(source);
         },
         onDrop: onDrop,
-        onSnapEnd: function() {
+        onSnapEnd: function () {
             board.position(game.fen());
         }
     });
 
-    $('#board').on('click', '.square-55d63', function() {
+    $('#board').on('click', '.square-55d63', function () {
         const square = $(this).attr('data-square');
         if (square) onSquareClick(square);
     });
@@ -345,4 +348,5 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     updateState();
+    
 });
