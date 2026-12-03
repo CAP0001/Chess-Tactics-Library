@@ -5,8 +5,8 @@
     --text-color: #fff;
     --scroll-bg: rgba(0, 0, 0, 0.2);
     --move-num-color: #95a5a6;
-    --accent-line: #8b5cf6; 
-    --last-move-opacity: 0.42; 
+    --accent-line: #8b5cf6;
+    --last-move-opacity: 0.62;
 }
 
 /* Если включена светлая тема */
@@ -75,7 +75,7 @@ body.light-theme, html.light-theme {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-#board, 
+#board,
 .chess-board-container {
     width: 720px !important;
     height: 720px !important;
@@ -199,11 +199,19 @@ body.light-theme, html.light-theme {
 
 /* --- Подсветки и интерактивные элементы --- */
 .highlight-selected {
-    background-color: var(--last-move-color) !important;
+    background-color: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--last-move-color) 75%, white) calc(var(--last-move-opacity) * 100%),
+        transparent
+    ) !important;
 }
 
 .highlight-last-move {
-    background-color: var(--last-move-color) !important;
+    background-color: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--last-move-color) 75%, white) calc(var(--last-move-opacity) * 100%),
+        transparent
+    ) !important;
 }
 
 /* Точка для пустых полей (по центру) */
@@ -219,6 +227,7 @@ body.light-theme, html.light-theme {
     transform: translate(-50%, -50%);
     pointer-events: none;
     opacity: 0.85;
+    transition: opacity 0.15s ease;
 }
 
 /* Идеальное аккуратное кольцо для взятия фигуры */
@@ -235,5 +244,21 @@ body.light-theme, html.light-theme {
     pointer-events: none;
     z-index: 20;
     opacity: 0.85;
+    transition: opacity 0.15s ease;
 }
 
+/* При наведении курсора: кружок/кольцо исчезает, клетка заливается более светлым оттенком */
+.square-55d63.hint-empty:hover,
+.square-55d63.hint-capture:hover {
+    background-color: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--last-move-color) 75%, white) 60%,
+        transparent
+    ) !important;
+    transition: background-color 0.15s ease;
+}
+
+.square-55d63.hint-empty:hover::after,
+.square-55d63.hint-capture:hover::after {
+    opacity: 0;
+}
