@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const solutionMoves = config.solutionMoves || [];
     const initialFen = config.fen || 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
     const boardOrientation = config.color === 'black' ? 'black' : 'white';
-
+    
     const moveSound = new Audio('https://images.chesscomfiles.com/chess-themes/sounds/standard/move-self.mp3');
     const captureSound = new Audio('https://images.chesscomfiles.com/chess-themes/sounds/standard/capture.mp3');
 
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
             el.style.backgroundColor = '#4CAF50';
         }
     });
-
+    
     function playMoveSound(moveResult) {
         if (!moveResult) return;
         try {
@@ -348,5 +348,5 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     updateState();
-    
+    $square.addClass('hint-capture').removeClass('highlight-last-move');
 });

@@ -214,6 +214,15 @@ body.light-theme, html.light-theme {
     ) !important;
 }
 
+/* Приоритет кружка взятия: возвращаем родной цвет клеток chessboard.js */
+.square-55d63.white-1e1d7.highlight-last-move.hint-capture {
+    background-color: #f0d9b5 !important;
+}
+
+.square-55d63.black-3c85d.highlight-last-move.hint-capture {
+    background-color: #b58863 !important;
+}
+
 /* Точка для пустых полей (по центру) */
 .square-55d63.hint-empty::after {
     content: "";
@@ -249,7 +258,9 @@ body.light-theme, html.light-theme {
 
 /* При наведении курсора: кружок/кольцо исчезает, клетка заливается более светлым оттенком */
 .square-55d63.hint-empty:hover,
-.square-55d63.hint-capture:hover {
+.square-55d63.hint-capture:hover,
+.square-55d63.white-1e1d7.highlight-last-move.hint-capture:hover,
+.square-55d63.black-3c85d.highlight-last-move.hint-capture:hover {
     background-color: color-mix(
         in srgb,
         color-mix(in srgb, var(--last-move-color) 75%, white) 60%,
