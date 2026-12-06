@@ -1,0 +1,65 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/users.css' %}">
+
+<div class="users-container">
+    
+    <!-- Текущий пользователь -->
+    {% if current_profile %}
+        <div class="section-block">
+            <h3 class="section-title">ВЫ</h3>
+            <div class="users-grid">
+                <div class="user-card current-user-card">
+                    {% if current_profile.avatar %}
+                        <img src="{{ current_profile.avatar.url }}" alt="{{ current_profile.user.username }}" class="user-avatar">
+                    {% else %}
+                        <img src="{% static 'img/default.png' %}" alt="{{ current_profile.user.username }}" class="user-avatar">
+                    {% endif %}
+                    <span class="user-name">{{ current_profile.user.username }}</span>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Друзья -->
+    <div class="section-block">
+        <h3 class="section-title">ДРУЗЬЯ ({{ friends.count }})</h3>
+        <div class="users-grid">
+            {% for profile in friends %}
+                <div class="user-card">
+                    {% if profile.avatar %}
+                        <img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}" class="user-avatar">
+                    {% else %}
+                        <img src="{% static 'img/default.png' %}" alt="{{ profile.user.username }}" class="user-avatar">
+                    {% endif %}
+                    <span class="user-name">{{ profile.user.username }}</span>
+                </div>
+            {% empty %}
+                <p class="empty-message">У вас пока нет добавленных друзей.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Остальные пользователи -->
+    <div class="section-block">
+        <h3 class="section-title">ВСЕ ПОЛЬЗОВАТЕЛИ ({{ other_users.count }})</h3>
+        <div class="users-grid">
+            {% for profile in other_users %}
+                <div class="user-card">
+                    {% if profile.avatar %}
+                        <img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}" class="user-avatar">
+                    {% else %}
+                        <img src="{% static 'img/default.png' %}" alt="{{ profile.user.username }}" class="user-avatar">
+                    {% endif %}
+                    <span class="user-name">{{ profile.user.username }}</span>
+                </div>
+            {% empty %}
+                <p class="empty-message">Других пользователей пока нет.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

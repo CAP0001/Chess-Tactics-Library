@@ -1,0 +1,113 @@
+.users-container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.section-block {
+    margin-bottom: 32px;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8f98a0;
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(143, 152, 160, 0.2);
+}
+
+.users-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+/* Темная тема (по умолчанию) */
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: #223849;
+    padding: 10px 14px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.user-card:hover {
+    background-color: #2c475c;
+}
+
+.current-user-card {
+    border: 1px solid #2b7de9;
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #2b7de9;
+    background-color: #17232e;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #5ea8ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    color: #8f98a0;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* Светлая тема */
+body.light-theme .section-title {
+    color: #5a6a7e;
+    border-bottom-color: rgba(90, 106, 126, 0.25);
+}
+
+body.light-theme .user-card {
+    background-color: #e6f0fa;
+}
+
+body.light-theme .user-card:hover {
+    background-color: #d4e6f7;
+}
+
+body.light-theme .current-user-card {
+    border-color: #1976d2;
+}
+
+body.light-theme .user-avatar {
+    border-color: #1976d2;
+    background-color: #ffffff;
+}
+
+body.light-theme .user-name {
+    color: #0d47a1;
+}
+
+/* Адаптивность */
+@media (max-width: 850px) {
+    .users-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .users-grid {
+        grid-template-columns: 1fr;
+    }
+}

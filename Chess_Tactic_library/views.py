@@ -118,5 +118,26 @@ def reset_board_colors(request):
         profile.save()
         return JsonResponse({'status': 'ok'})
     return JsonResponse({'status': 'error'}, status=400)
+
+def users_list(request):
+    all_profiles = UserProfile.objects.select_related('user').all()
+    current_profile = None
+    friends = UserProfile.objects.none()
+    other_users = all_profiles
+
+    if request.user.is_authenticated:
+        current_profile = all_profiles.filter(user=request.user).first()
+        if current_profile:
+            friends = current_profile.friends.select_related('user').all()
+            exclude_ids = [current_profile.id] + list(friends.values_list('id', flat=True))
+            other_users = all_profiles.exclude(id__in=exclude_ids)
+
+    context = {
+        'current_profile': current_profile,
+        'friends': friends,
+        'other_users': other_users,
+    }
+    return render(request, 'users.html', context)
+        
 # CAP
 # 5455

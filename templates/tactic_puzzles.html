@@ -30,7 +30,7 @@
                         <a href="{% url 'tactic_puzzles' p.pk %}"
                            title="{{ p.title }}"
                            class="puzzle-square-indicator {% if p.pk == puzzle.pk %}current-puzzle{% endif %}"
-                           style="width: 24px; height: 24px; border-radius: 4px; display: inline-block; background-color: {% if p.is_solved %}#4CAF50{% else %}#555{% endif %}; border: {% if p.pk == puzzle.pk %}2px solid #fff{% else %}none{% endif %}; cursor: pointer; transition: transform 0.2s;">
+                           style="width: 24px; height: 24px; border-radius: 4px; display: inline-block; background-color: {% if p.is_solved %} #4CAF50 {% else %} #555{% endif %}; border: {% if p.pk == puzzle.pk %}2px solid #fff{% else %}none{% endif %}; cursor: pointer; transition: transform 0.2s;">
                         </a>
                     {% empty %}
                         <p style="font-size: 0.85em; color: #888;">Нет других задач</p>

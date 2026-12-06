@@ -11,4 +11,5 @@ urlpatterns = [
     path('update/<int:game_id>/', views.update_game, name='update_game'),
     path('tactic/<int:pk>/', views.TacticDetailView.as_view(), name='tactic_detail'),
     path('chess_puzzles/<int:pk>/', views.TacticPuzzlesView.as_view(), name='tactic_puzzles'),
+    path('users', views.users_list, name='Users')
 ]
