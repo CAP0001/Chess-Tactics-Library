@@ -23,12 +23,48 @@
         </div>
     {% endif %}
 
+    <!-- Входящие запросы в друзья -->
+    {% if incoming_requests %}
+        <div class="section-block">
+            <h3 class="section-title">ЗАПРОСЫ В ДРУЗЬЯ ({{ incoming_requests.count }})</h3>
+            <div class="users-grid">
+                {% for req in incoming_requests %}
+                    <div class="user-card request-card">
+                        {% if req.from_user.avatar %}
+                            <img src="{{ req.from_user.avatar.url }}" alt="{{ req.from_user.user.username }}" class="user-avatar">
+                        {% else %}
+                            <img src="{% static 'img/default.png' %}" alt="{{ req.from_user.user.username }}" class="user-avatar">
+                        {% endif %}
+                        
+                        <div class="request-info">
+                            <span class="user-name">{{ req.from_user.user.username }}</span>
+                            <div class="request-actions">
+                                <form method="POST" action="{% url 'accept_friend_request' req.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="req-btn req-accept">Принять</button>
+                                </form>
+                                <form method="POST" action="{% url 'decline_friend_request' req.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="req-btn req-decline">Отклонить</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
     <!-- Друзья -->
     <div class="section-block">
         <h3 class="section-title">ДРУЗЬЯ ({{ friends.count }})</h3>
         <div class="users-grid">
             {% for profile in friends %}
-                <div class="user-card">
+                <div class="user-card clickable-card"
+                     data-id="{{ profile.id }}"
+                     data-username="{{ profile.user.username }}"
+                     data-avatar="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
+                     data-status="friend">
                     {% if profile.avatar %}
                         <img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% else %}
@@ -47,13 +83,20 @@
         <h3 class="section-title">ВСЕ ПОЛЬЗОВАТЕЛИ ({{ other_users.count }})</h3>
         <div class="users-grid">
             {% for profile in other_users %}
-                <div class="user-card">
+                <div class="user-card clickable-card"
+                     data-id="{{ profile.id }}"
+                     data-username="{{ profile.user.username }}"
+                     data-avatar="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
+                     data-status="{% if profile.id in sent_request_user_ids %}sent{% else %}none{% endif %}">
                     {% if profile.avatar %}
                         <img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% else %}
                         <img src="{% static 'img/default.png' %}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% endif %}
                     <span class="user-name">{{ profile.user.username }}</span>
+                    {% if profile.id in sent_request_user_ids %}
+                        <span class="status-badge">Запрос отправлен</span>
+                    {% endif %}
                 </div>
             {% empty %}
                 <p class="empty-message">Других пользователей пока нет.</p>
@@ -62,4 +105,24 @@
     </div>
 
 </div>
+
+<!-- Модальное окно -->
+<div id="userModal" class="modal-overlay" style="display: none;">
+    <div class="modal-box">
+        <button type="button" class="modal-close" id="closeModalBtn">&times;</button>
+        <img id="modalAvatar" src="" alt="Avatar" class="modal-avatar">
+        <h3 id="modalUsername" class="modal-username"></h3>
+        
+        {% if user.is_authenticated %}
+            <form id="friendForm" method="POST" action="">
+                {% csrf_token %}
+                <button type="submit" id="friendActionBtn" class="modal-btn"></button>
+            </form>
+        {% else %}
+            <p class="empty-message">Войдите, чтобы добавлять друзей.</p>
+        {% endif %}
+    </div>
+</div>
+
+<script src="{% static 'js/users.js' %}"></script>
 {% endblock %}

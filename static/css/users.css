@@ -111,3 +111,219 @@ body.light-theme .user-name {
         grid-template-columns: 1fr;
     }
 }
+
+/* Кликабельные карточки */
+.clickable-card {
+    cursor: pointer;
+}
+
+/* Модальное окно (Темная тема по умолчанию) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 30, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background-color: #223849;
+    border: 1px solid #2b7de9;
+    border-radius: 6px;
+    padding: 24px 28px;
+    width: 300px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.modal-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #8f98a0;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #ffffff;
+}
+
+.modal-avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: 2px solid #2b7de9;
+    background-color: #17232e;
+}
+
+.modal-username {
+    color: #5ea8ff;
+    margin: 0 0 18px 0;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.modal-btn {
+    width: 100%;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-add {
+    background-color: #2b7de9;
+    color: #ffffff;
+}
+
+.btn-add:hover {
+    background-color: #1e6bd6;
+}
+
+.btn-remove {
+    background-color: #d9383a;
+    color: #ffffff;
+}
+
+.btn-remove:hover {
+    background-color: #b82b2d;
+}
+
+/* Модальное окно (Светлая тема) */
+body.light-theme .modal-box {
+    background-color: #e6f0fa;
+    border-color: #1976d2;
+}
+
+body.light-theme .modal-close {
+    color: #5a6a7e;
+}
+
+body.light-theme .modal-close:hover {
+    color: #0d47a1;
+}
+
+body.light-theme .modal-avatar {
+    border-color: #1976d2;
+    background-color: #ffffff;
+}
+
+body.light-theme .modal-username {
+    color: #0d47a1;
+}
+
+body.light-theme .btn-add {
+    background-color: #1976d2;
+}
+
+body.light-theme .btn-add:hover {
+    background-color: #1565c0;
+}
+
+/* Карточки входящих запросов */
+.request-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.request-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.request-actions form {
+    margin: 0;
+}
+
+.req-btn {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.req-accept {
+    background-color: #2b7de9;
+    color: #ffffff;
+}
+
+.req-accept:hover {
+    background-color: #1e6bd6;
+}
+
+.req-decline {
+    background-color: rgba(143, 152, 160, 0.2);
+    color: #c6d4df;
+}
+
+.req-decline:hover {
+    background-color: rgba(217, 56, 58, 0.85);
+    color: #ffffff;
+}
+
+/* Бейдж "Запрос отправлен" в карточке */
+.status-badge {
+    margin-left: auto;
+    font-size: 11px;
+    color: #8f98a0;
+    background-color: rgba(143, 152, 160, 0.15);
+    padding: 3px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+/* Кнопка отмены заявки в модальном окне */
+.btn-cancel {
+    background-color: #4f5d6b;
+    color: #ffffff;
+}
+
+.btn-cancel:hover {
+    background-color: #3d4854;
+}
+
+/* Светлая тема для запросов и бейджа */
+body.light-theme .req-accept {
+    background-color: #1976d2;
+}
+
+body.light-theme .req-accept:hover {
+    background-color: #1565c0;
+}
+
+body.light-theme .req-decline {
+    background-color: rgba(90, 106, 126, 0.15);
+    color: #334155;
+}
+
+body.light-theme .req-decline:hover {
+    background-color: #d9383a;
+    color: #ffffff;
+}
+
+body.light-theme .status-badge {
+    color: #5a6a7e;
+    background-color: rgba(90, 106, 126, 0.12);
+}

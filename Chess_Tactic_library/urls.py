@@ -11,5 +11,10 @@ urlpatterns = [
     path('update/<int:game_id>/', views.update_game, name='update_game'),
     path('tactic/<int:pk>/', views.TacticDetailView.as_view(), name='tactic_detail'),
     path('chess_puzzles/<int:pk>/', views.TacticPuzzlesView.as_view(), name='tactic_puzzles'),
-    path('users', views.users_list, name='Users')
+    path('users', views.users_list, name='Users'),
+    path('users/send-request/<int:profile_id>/', views.send_friend_request, name='send_friend_request'),
+    path('users/cancel-request/<int:profile_id>/', views.cancel_friend_request, name='cancel_friend_request'),
+    path('users/accept-request/<int:request_id>/', views.accept_friend_request, name='accept_friend_request'),
+    path('users/decline-request/<int:request_id>/', views.decline_friend_request, name='decline_friend_request'),
+    path('users/remove-friend/<int:profile_id>/', views.remove_friend, name='remove_friend'),
 ]
