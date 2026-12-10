@@ -18,6 +18,9 @@
                         <img src="{% static 'img/default.png' %}" alt="{{ current_profile.user.username }}" class="user-avatar">
                     {% endif %}
                     <span class="user-name">{{ current_profile.user.username }}</span>
+                    
+                    <!-- Кнопка перехода в свой профиль -->
+                    <a href="{% url 'check_friend_profile' current_profile.id %}" class="profile-link-badge">Мой профиль</a>
                 </div>
             </div>
         </div>
@@ -37,7 +40,10 @@
                         {% endif %}
                         
                         <div class="request-info">
-                            <span class="user-name">{{ req.from_user.user.username }}</span>
+                            <!-- Сделали имя ссылкой на профиль -->
+                            <a href="{% url 'check_friend_profile' req.from_user.id %}" class="user-name user-name-link">
+                                {{ req.from_user.user.username }}
+                            </a>
                             <div class="request-actions">
                                 <form method="POST" action="{% url 'accept_friend_request' req.id %}">
                                     {% csrf_token %}
@@ -64,7 +70,8 @@
                      data-id="{{ profile.id }}"
                      data-username="{{ profile.user.username }}"
                      data-avatar="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
-                     data-status="friend">
+                     data-status="friend"
+                     data-profile-url="{% url 'check_friend_profile' profile.id %}">
                     {% if profile.avatar %}
                         <img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% else %}
@@ -87,7 +94,8 @@
                      data-id="{{ profile.id }}"
                      data-username="{{ profile.user.username }}"
                      data-avatar="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
-                     data-status="{% if profile.id in sent_request_user_ids %}sent{% else %}none{% endif %}">
+                     data-status="{% if profile.id in sent_request_user_ids %}sent{% else %}none{% endif %}"
+                     data-profile-url="{% url 'check_friend_profile' profile.id %}">
                     {% if profile.avatar %}
                         <img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% else %}
@@ -113,14 +121,19 @@
         <img id="modalAvatar" src="" alt="Avatar" class="modal-avatar">
         <h3 id="modalUsername" class="modal-username"></h3>
         
-        {% if user.is_authenticated %}
-            <form id="friendForm" method="POST" action="">
-                {% csrf_token %}
-                <button type="submit" id="friendActionBtn" class="modal-btn"></button>
-            </form>
-        {% else %}
-            <p class="empty-message">Войдите, чтобы добавлять друзей.</p>
-        {% endif %}
+        <div class="modal-actions">
+            <!-- Кнопка просмотра профиля -->
+            <a id="viewProfileBtn" href="#" class="modal-btn btn-profile">Посмотреть профиль</a>
+
+            {% if user.is_authenticated %}
+                <form id="friendForm" method="POST" action="">
+                    {% csrf_token %}
+                    <button type="submit" id="friendActionBtn" class="modal-btn"></button>
+                </form>
+            {% else %}
+                <p class="empty-message">Войдите, чтобы добавлять друзей.</p>
+            {% endif %}
+        </div>
     </div>
 </div>
 

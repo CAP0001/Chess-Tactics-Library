@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalUsername = document.getElementById('modalUsername');
     const friendForm = document.getElementById('friendForm');
     const friendActionBtn = document.getElementById('friendActionBtn');
+    const viewProfileBtn = document.getElementById('viewProfileBtn');
 
     if (!modal) return;
 
@@ -14,9 +15,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const username = card.dataset.username;
             const avatar = card.dataset.avatar;
             const status = card.dataset.status;
+            const profileUrl = card.dataset.profileUrl;
 
             modalUsername.textContent = username;
             modalAvatar.src = avatar;
+
+            if (viewProfileBtn && profileUrl) {
+                viewProfileBtn.href = profileUrl;
+            }
 
             if (friendForm && friendActionBtn) {
                 if (status === 'friend') {

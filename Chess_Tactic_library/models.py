@@ -12,6 +12,7 @@ class UserProfile(models.Model): # Убедитесь, что класс наз�
     move_highlight_color = models.CharField(max_length=7, default='#76cc26')
     completed_move_color = models.CharField(max_length=7, default='#76cc26')
     friends = models.ManyToManyField('self', blank=True)
+    closed = models.BooleanField(default=False)
 
     def __str__(self):
         return self.user.username

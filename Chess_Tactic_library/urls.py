@@ -17,4 +17,5 @@ urlpatterns = [
     path('users/accept-request/<int:request_id>/', views.accept_friend_request, name='accept_friend_request'),
     path('users/decline-request/<int:request_id>/', views.decline_friend_request, name='decline_friend_request'),
     path('users/remove-friend/<int:profile_id>/', views.remove_friend, name='remove_friend'),
+    path('users/check-friend-profile/<int:profile_id>/', views.check_friend_profile, name='check_friend_profile'),
 ]

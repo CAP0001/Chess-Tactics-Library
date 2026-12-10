@@ -131,7 +131,7 @@ def reset_board_colors(request):
         return JsonResponse({'status': 'ok'})
     return JsonResponse({'status': 'error'}, status=400)
 
-
+@login_required(login_url='/login/')
 def users_list(request):
     all_profiles = UserProfile.objects.select_related('user').all()
     current_profile = None
@@ -220,6 +220,28 @@ def remove_friend(request, profile_id):
     target_profile = get_object_or_404(UserProfile, id=profile_id)
     current_profile.friends.remove(target_profile)
     return redirect('Users')
+
+def check_friend_profile(request, profile_id):
+    target_profile = get_object_or_404(UserProfile, id=profile_id)
+    
+    is_owner = request.user.is_authenticated and target_profile.user == request.user
+    is_friend = False
+    has_sent_request = False
+
+    if request.user.is_authenticated and not is_owner:
+        current_profile = get_object_or_404(UserProfile, user=request.user)
+        is_friend = current_profile.friends.filter(id=target_profile.id).exists()
+
+    can_view = not target_profile.closed or is_owner or is_friend
+
+    return render(request, 'profile.html', {
+        'target_profile': target_profile,
+        'user_profile': target_profile,
+        'is_owner': is_owner,
+        'is_friend': is_friend,
+        'has_sent_request': has_sent_request,
+        'can_view': can_view,
+    })
 
 # CAP
 # 5455

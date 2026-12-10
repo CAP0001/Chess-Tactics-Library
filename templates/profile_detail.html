@@ -1,0 +1,108 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<div class="profile-container">
+    <a href="javascript:history.back()" class="back-link">&larr; Назад к пользователям</a>
+
+    <!-- Шапка профиля -->
+    <div class="profile-header-card">
+        <div class="profile-main-info">
+            {% if target_profile.avatar %}
+                <img src="{{ target_profile.avatar.url }}" alt="{{ target_profile.user.username }}" class="profile-big-avatar">
+            {% else %}
+                <img src="{% static 'img/default.png' %}" alt="{{ target_profile.user.username }}" class="profile-big-avatar">
+            {% endif %}
+
+            <div class="profile-title-block">
+                <div class="profile-name-row">
+                    <h2 class="profile-username">{{ target_profile.user.username }}</h2>
+                    {% if is_owner %}
+                        <span class="role-badge badge-owner">Это вы</span>
+                    {% elif is_friend %}
+                        <span class="role-badge badge-friend">В друзьях</span>
+                    {% endif %}
+                    {% if target_profile.closed %}
+                        <span class="role-badge badge-closed">Закрытый профиль</span>
+                    {% endif %}
+                </div>
+                <p class="profile-joined">На сайте с {{ target_profile.user.date_joined|date:"d.m.Y" }}</p>
+            </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        {% if user.is_authenticated and not is_owner %}
+            <div class="profile-actions">
+                {% if is_friend %}
+                    <form method="POST" action="/users/remove-friend/{{ target_profile.id }}/">
+                        {% csrf_token %}
+                        <button type="submit" class="action-btn btn-remove">Удалить из друзей</button>
+                    </form>
+                {% elif has_sent_request %}
+                    <form method="POST" action="/users/cancel-request/{{ target_profile.id }}/">
+                        {% csrf_token %}
+                        <button type="submit" class="action-btn btn-cancel">Отменить заявку</button>
+                    </form>
+                {% else %}
+                    <form method="POST" action="/users/send-request/{{ target_profile.id }}/">
+                        {% csrf_token %}
+                        <button type="submit" class="action-btn btn-add">Добавить в друзья</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Содержимое профиля -->
+    {% if can_view %}
+        <div class="profile-sections">
+            <div class="profile-section-card">
+                <h3 class="section-title">НАСТРОЙКИ ИГРЫ</h3>
+                <div class="colors-grid">
+                    <div class="color-item">
+                        <span class="color-preview" style="background-color: {{ target_profile.move_highlight_color }};"></span>
+                        <div class="color-meta">
+                            <span class="color-label">Подсветка хода</span>
+                            <code class="color-hex">{{ target_profile.move_highlight_color }}</code>
+                        </div>
+                    </div>
+
+                    <div class="color-item">
+                        <span class="color-preview" style="background-color: {{ target_profile.completed_move_color }};"></span>
+                        <div class="color-meta">
+                            <span class="color-label">Завершённый ход</span>
+                            <code class="color-hex">{{ target_profile.completed_move_color }}</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section-card">
+                <h3 class="section-title">ДРУЗЬЯ ПОЛЬЗОВАТЕЛЯ ({{ target_profile.friends.count }})</h3>
+                <div class="profile-friends-grid">
+                    {% for friend in target_profile.friends.all %}
+                        <a href="{% url 'check_friend_profile' friend.id %}" class="mini-friend-card">
+                            {% if friend.avatar %}
+                                <img src="{{ friend.avatar.url }}" alt="{{ friend.user.username }}" class="mini-avatar">
+                            {% else %}
+                                <img src="{% static 'img/default.png' %}" alt="{{ friend.user.username }}" class="mini-avatar">
+                            {% endif %}
+                            <span class="mini-username">{{ friend.user.username }}</span>
+                        </a>
+                    {% empty %}
+                        <p class="empty-message">Список друзей пуст.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="closed-profile-card">
+            <div class="lock-icon">&#128274;</div>
+            <h3>Это закрытый профиль</h3>
+            <p>Добавьте <strong>{{ target_profile.user.username }}</strong> в друзья, чтобы видеть информацию профиля и список друзей.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
