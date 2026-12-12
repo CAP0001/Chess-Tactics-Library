@@ -13,6 +13,7 @@ class UpdateProfileForm(forms.Form):
     username = forms.CharField(max_length=150, required=True)
     email = forms.EmailField(required=False)
     avatar = forms.ImageField(required=False)
+    background = forms.ImageField(required=False)
     move_highlight_color = forms.CharField(max_length=7, required=False)
     completed_move_color = forms.CharField(max_length=7, required=False)
     closed = forms.BooleanField(required=False)
@@ -43,6 +44,9 @@ class UpdateProfileForm(forms.Form):
         avatar = self.cleaned_data.get('avatar')
         if avatar:
             profile.avatar = avatar
+        background = self.cleaned_data.get('background')
+        if background:
+            profile.background = background
             
         move_color = self.cleaned_data.get('move_highlight_color')
         if move_color is not None:

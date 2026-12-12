@@ -1,0 +1,92 @@
+/* Глобальный пользовательский фон на всех страницах (не зависит от темы) */
+body.has-custom-bg,
+body.light-theme.has-custom-bg {
+    background-image: radial-gradient(circle, rgba(17, 24, 39, 0.15) 0%, rgba(17, 24, 39, 0.65) 100%), var(--user-bg-image) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+}
+/* Визуальная индикация отключенного фона на кнопке в хедере */
+body:not(.has-custom-bg) #toggle-bg-visibility {
+    opacity: 0.5;
+}
+
+/* Блок загрузки фона внутри формы профиля (profile.html) */
+.bg-picker-container {
+    margin-top: 15px;
+    padding: 12px 14px;
+    background-color: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.bg-picker-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.bg-picker-info label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #f3f4f6;
+    cursor: pointer;
+}
+
+.bg-hint {
+    font-size: 0.78rem;
+    color: #9ca3af;
+}
+
+.bg-picker-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.upload-bg-btn {
+    padding: 7px 12px;
+    background-color: #1f2937;
+    color: #f3f4f6;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.upload-bg-btn:hover {
+    border-color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.15);
+}
+
+/* Светлая тема для блока выбора фона в профиле */
+body.light-theme .bg-picker-container {
+    background-color: #f9fafb;
+    border-color: #d1d5db;
+}
+
+body.light-theme .bg-picker-info label {
+    color: #1f2937;
+}
+
+body.light-theme .bg-hint {
+    color: #6b7280;
+}
+
+body.light-theme .upload-bg-btn {
+    background-color: #ffffff;
+    color: #1f2937;
+    border-color: #d1d5db;
+}
+
+body.light-theme .upload-bg-btn:hover {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+}

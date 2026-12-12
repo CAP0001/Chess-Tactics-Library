@@ -128,6 +128,23 @@
                 </div>
 
                 {% if not target_profile or is_owner %}
+                    <!-- Выбор фона сайта -->
+                    <div class="bg-picker-container">
+                        <div class="bg-picker-info">
+                            <label for="id_background">{% translate "Фон сайта" %}</label>
+                            <span class="bg-hint">{% translate "Отображается на всех страницах" %}</span>
+                        </div>
+                        <div class="bg-picker-controls">
+                            <input type="file" name="background" id="id_background" accept="image/*" hidden>
+                            <button type="button" class="upload-bg-btn" onclick="document.getElementById('id_background').click()">
+                                {% translate "Выбрать файл" %}
+                            </button>
+                            <button type="button" class="reset-color-btn" id="reset-bg-btn" title="{% translate 'Сбросить выбор' %}">
+                                ↺
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Переключатель закрытого профиля -->
                     <div class="privacy-toggle-container">
                         <div class="privacy-label-group">

@@ -50,6 +50,12 @@ def profile(request):
         "user_profile": user_profile
     })
 
+def user_profile_context(request):
+    if request.user.is_authenticated:
+        profile, _ = UserProfile.objects.get_or_create(user=request.user)
+        return {'user_profile': profile}
+    return {'user_profile': None}
+
 
 def logout_view(request):
     logout(request)

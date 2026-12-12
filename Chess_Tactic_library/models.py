@@ -13,9 +13,12 @@ class UserProfile(models.Model): # Убедитесь, что класс наз�
     completed_move_color = models.CharField(max_length=7, default='#76cc26')
     friends = models.ManyToManyField('self', blank=True)
     closed = models.BooleanField(default=False)
+    background = models.ImageField(upload_to='backgrounds/', blank=True, null=True)
 
     def __str__(self):
         return self.user.username
+
+
 
 class FriendRequest(models.Model):
     from_user = models.ForeignKey(UserProfile, related_name='sent_requests', on_delete=models.CASCADE)
