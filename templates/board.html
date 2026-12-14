@@ -2,45 +2,40 @@
 {% load static %}
 
 {% block content %}
-<div class="chess-wrapper" style="max-width: 800px; margin: 0 auto; text-align: center;">
+<div class="chess-wrapper">
     <h1>Интерактивные дебюты</h1>
     <p>Выберите сторону и начните изучение:</p>
 
-    <div style="display: flex; justify-content: space-around; gap: 30px; margin-top: 30px; flex-wrap: wrap;">
+    <div class="chess-columns">
         
         <!-- Колонка: За белых -->
-        <div style="flex: 1; min-width: 300px; background: rgba(0,0,0,0.03); padding: 20px; border-radius: 8px;">
-            <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">♔ Дебюты за белых</h3>
-            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+        <div class="chess-column white-side">
+            <h3 class="column-title">♔ Дебюты за белых</h3>
+            <div class="chess-list">
                 {% for tactic in white_tactics %}
-                <a href="{% url 'tactic_detail' tactic.pk %}" class="chess-btn" style="text-decoration: none; display: block;">
+                <a href="{% url 'tactic_detail' tactic.pk %}" class="chess-btn">
                     {{ tactic.title }}
                 </a>
                 {% empty %}
-                    <p style="color: #7f8c8d; font-size: 0.9em;">Пока нет дебютов за белых</p>
+                    <p class="chess-empty">Пока нет дебютов за белых</p>
                 {% endfor %}
             </div>
         </div>
 
         <!-- Колонка: За черных -->
-        <div style="flex: 1; min-width: 300px; background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px;">
-            <h4 style="color: #2de580; border-bottom: 2px solid #4a45c5; padding-bottom: 10px;">♟️ Дебюты за черных</h4>
-            
-            <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
-                
-                <!-- Вставляем внутрь цикла -->
+        <div class="chess-column black-side">
+            <h3 class="column-title">♟️ Дебюты за черных</h3>
+            <div class="chess-list">
                 {% for tactic in black_tactics %}
-                    <a href="{% url 'tactic_detail' tactic.pk %}" class="chess-btn" style="text-decoration: none; display: block;">
+                    <a href="{% url 'tactic_detail' tactic.pk %}" class="chess-btn">
                         {{ tactic.title }}
                     </a>
                 {% empty %}
-                    <p style="color: #8d99ae; font-size: 0.9em;">Пока нет дебютов за черных</p>
+                    <p class="chess-empty">Пока нет дебютов за черных</p>
                 {% endfor %}
-                
             </div>
         </div>
 
     </div>
 </div>
 {% endblock %}
-
