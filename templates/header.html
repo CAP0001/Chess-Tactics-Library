@@ -33,7 +33,10 @@
         <div class="container header-inner">
             <div class="logo">Chess Tactic Library</div>
             <nav class="menu">
-                <button id="theme-toggle" class="theme-btn" title="Сменить тему">🌕</button>
+                <button id="theme-toggle" class="theme-btn" type="button" title="Сменить тему" data-dark-src="{% static 'img/moon.png' %}"
+                data-light-src="{% static 'img/sun.png' %}">
+                    <img id="theme-icon" src="{% static 'img/moon.png' %}" alt="Тёмная тема">
+                </button>
                 <a href="{% url 'Main' %}">Home</a>
                 <a href="{% url 'Profile' %}">Profile</a>
                 <a href="{% url 'chess_board' %}">Games</a>

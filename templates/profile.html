@@ -79,10 +79,7 @@
                             <input type="email" name="email" value="{{ profile_obj.user.email }}" class="custom-input">
                         </div>
                     {% endif %}
-                    
-                    <div class="stats-info" style="font-size: 0.9rem;">
-                        {% translate "Total debutes counter:" %} <strong>{{ profile_obj.orders_count }}</strong>
-                    </div>
+
 
                     <div class="stats-info" style="font-size: 0.9rem;">
                         {% translate "Friends:" %} <strong>{{ profile_obj.friends.count }}</strong>

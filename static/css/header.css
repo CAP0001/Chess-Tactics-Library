@@ -81,8 +81,11 @@ body {
 
 .menu {
     display: flex;
+    align-items: center; /* выравнивает ссылки и кнопку по одной оси */
     gap: 20px;
 }
+
+
 
 .menu-link {
     color: var(--text-secondary);
@@ -98,4 +101,25 @@ body {
 .menu-link:hover, .menu-link.active {
     color: var(--text-primary);
     background-color: rgba(255, 255, 255, 0.08);
+}
+
+.theme-btn {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    line-height: 1; /* убирает лишний зазор от базовой линии шрифта */
+}
+
+
+.theme-btn img,
+#theme-icon {
+    width: 32px;       /* меняй размер под свой вкус (например, 24px или 40px) */
+    height: 32px;
+    object-fit: contain;
+    display: block;
 }
