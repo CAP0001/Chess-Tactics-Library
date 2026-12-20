@@ -9,7 +9,6 @@
             <a href="javascript:history.back()" class="back-profile-link">&larr; {% translate "Назад" %}</a>
         {% endif %}
 
-        {# Определяем объект профиля без обращения к user.profile #}
         {% with profile_obj=target_profile|default:user_profile %}
 
         {% if not target_profile or is_owner %}
@@ -31,7 +30,7 @@
                 {% if not target_profile or is_owner %}</label>{% endif %}
 
                 {% if not target_profile or is_owner %}
-                    <input type="file" name="avatar" id="id_avatar" style="display:none">
+                    <input type="file" name="avatar" id="id_avatar" accept="image/*" style="display:none">
                     <p class="change-photo-text">{% translate "Click to change photo" %}</p>
                 {% endif %}
             </div>
@@ -40,24 +39,20 @@
                 <h2>{{ profile_obj.user.get_full_name|default:profile_obj.user.username }}</h2>
                 <div class="user-identity">
                     <span class="username-display">@{{ profile_obj.user.username|upper }}</span>
-                    
-                    <div class="status-container" style="margin-top: 5px;">
+
+                    <div class="status-container">
                         {% with status=profile_obj.get_status %}
                             {% if status %}
-                                <span class="status-badge {{ status.class }}" style="font-weight: bold;">
+                                <span class="status-badge {{ status.class }} status-badge--bold">
                                     [{{ status.name }}]
                                 </span>
                             {% else %}
-                                <span class="status-default" style="color: #888; font-weight: 500;">
-                                    {% translate "Member" %}
-                                </span>
+                                <span class="status-default">{% translate "Member" %}</span>
                             {% endif %}
                         {% endwith %}
 
                         {% if target_profile and not is_owner and is_friend %}
-                            <span class="status-badge" style="background-color: rgba(39, 174, 96, 0.2); color: #2ecc71; margin-left: 4px;">
-                                {% translate "Friend" %}
-                            </span>
+                            <span class="status-badge friend-badge">{% translate "Friend" %}</span>
                         {% endif %}
                     </div>
                 </div>
@@ -65,23 +60,91 @@
 
             <hr class="divider">
 
-            {# Если это свой профиль ИЛИ чужой профиль открыт (can_view=True) #}
             {% if not target_profile or is_owner or can_view %}
                 <div class="form-body">
                     <div class="input-group">
-                        <label>{% translate "Username" %}</label>
-                        <input type="text" name="username" value="{{ profile_obj.user.username }}" class="custom-input" {% if target_profile and not is_owner %}readonly{% endif %}>
+                        <label for="id_username">{% translate "Username" %}</label>
+                        <input
+                            id="id_username"
+                            type="text"
+                            name="username"
+                            value="{{ profile_obj.user.username }}"
+                            class="custom-input"
+                            {% if target_profile and not is_owner %}readonly{% endif %}
+                        >
                     </div>
 
                     {% if not target_profile or is_owner %}
                         <div class="input-group">
-                            <label>{% translate "Email Address" %}</label>
-                            <input type="email" name="email" value="{{ profile_obj.user.email }}" class="custom-input">
+                            <label for="id_email">{% translate "Email Address" %}</label>
+                            <input
+                                id="id_email"
+                                type="email"
+                                name="email"
+                                value="{{ profile_obj.user.email }}"
+                                class="custom-input"
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="id_lichess">Lichess URL</label>
+                            <div class="input-with-icon">
+                                <input
+                                    id="id_lichess"
+                                    type="url"
+                                    name="lichess_account"
+                                    value="{{ profile_obj.lichess_account|default:'' }}"
+                                    placeholder="https://lichess.org/@/username"
+                                    class="custom-input"
+                                >
+                                <img
+                                    src="{% static 'img/lichess.png' %}"
+                                    data-default-src="{% static 'img/lichess.png' %}"
+                                    alt="Lichess"
+                                    class="field-site-icon"
+                                    id="lichess-site-icon"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="id_chesscom">Chess.com URL</label>
+                            <div class="input-with-icon">
+                                <input
+                                    id="id_chesscom"
+                                    type="url"
+                                    name="chesscom_account"
+                                    value="{{ profile_obj.chesscom_account|default:'' }}"
+                                    placeholder="https://www.chess.com/member/username"
+                                    class="custom-input"
+                                >
+                                <img
+                                    src="{% static 'img/chesscom.png' %}"
+                                    data-default-src="{% static 'img/chesscom.png' %}"
+                                    alt="Chess.com"
+                                    class="field-site-icon"
+                                    id="chesscom-site-icon"
+                                >
+                            </div>
+                        </div>
+                    {% elif profile_obj.lichess_account or profile_obj.chesscom_account %}
+                        <div class="chess-links">
+                            {% if profile_obj.lichess_account %}
+                                <a href="{{ profile_obj.lichess_account }}" target="_blank" rel="noopener noreferrer" class="chess-link-chip">
+                                    <img src="{% static 'img/lichess.png' %}" alt="" class="chess-chip-icon">
+                                    Lichess
+                                </a>
+                            {% endif %}
+                            {% if profile_obj.chesscom_account %}
+                                <a href="{{ profile_obj.chesscom_account }}" target="_blank" rel="noopener noreferrer" class="chess-link-chip">
+                                    <img src="{% static 'img/chesscom.png' %}" alt="" class="chess-chip-icon">
+                                    Chess.com
+                                </a>
+                            {% endif %}
                         </div>
                     {% endif %}
 
-
-                    <div class="stats-info" style="font-size: 0.9rem;">
+                    <div class="stats-info">
                         {% translate "Friends:" %} <strong>{{ profile_obj.friends.count }}</strong>
                     </div>
                 </div>
@@ -89,69 +152,71 @@
                 <div class="color-picker-container">
                     <label for="completed-move-color-picker">{% translate "Цвет подсветки сделаного хода:" %}</label>
                     <div class="color-picker-controls">
-                        <input 
-                            type="color" 
-                            name="completed_move_color" 
-                            id="completed-move-color-picker" 
-                            value="{{ profile_obj.completed_move_color|default:'#76cc26' }}" 
+                        <input
+                            type="color"
+                            name="completed_move_color"
+                            id="completed-move-color-picker"
+                            value="{{ profile_obj.completed_move_color|default:'#76cc26' }}"
                             data-default="#76cc26"
                             {% if target_profile and not is_owner %}disabled{% endif %}
                         >
                         {% if not target_profile or is_owner %}
-                            <button type="button" class="reset-color-btn" data-target="completed-move-color-picker" title="{% translate 'Сбросить по умолчанию' %}">
-                                ↺
-                            </button>
+                            <button type="button" class="reset-color-btn" data-target="completed-move-color-picker" title="{% translate 'Сбросить по умолчанию' %}">↺</button>
                         {% endif %}
                     </div>
                 </div>
-                
+
                 <div class="color-picker-container">
                     <label for="move-color-picker">{% translate "Цвет подсветки хода:" %}</label>
                     <div class="color-picker-controls">
-                        <input 
-                            type="color" 
-                            name="move_highlight_color" 
-                            id="move-color-picker" 
-                            value="{{ profile_obj.move_highlight_color|default:'#76cc26' }}" 
+                        <input
+                            type="color"
+                            name="move_highlight_color"
+                            id="move-color-picker"
+                            value="{{ profile_obj.move_highlight_color|default:'#76cc26' }}"
                             data-default="#76cc26"
                             {% if target_profile and not is_owner %}disabled{% endif %}
                         >
                         {% if not target_profile or is_owner %}
-                            <button type="button" class="reset-color-btn" data-target="move-color-picker" title="{% translate 'Сбросить по умолчанию' %}">
-                                ↺
-                            </button>
+                            <button type="button" class="reset-color-btn" data-target="move-color-picker" title="{% translate 'Сбросить по умолчанию' %}">↺</button>
                         {% endif %}
                     </div>
                 </div>
 
                 {% if not target_profile or is_owner %}
-                    <!-- Выбор фона сайта -->
                     <div class="bg-picker-container">
                         <div class="bg-picker-info">
                             <label for="id_background">{% translate "Фон сайта" %}</label>
-                            <span class="bg-hint">{% translate "Отображается на всех страницах" %}</span>
+                            <span
+                                class="bg-hint"
+                                id="bg-filename"
+                                data-default-text="{% translate 'Отображается на всех страницах' %}"
+                            >
+                                {% if profile_obj.background %}
+                                    {{ profile_obj.background.name }}
+                                {% else %}
+                                    {% translate "Отображается на всех страницах" %}
+                                {% endif %}
+                            </span>
                         </div>
                         <div class="bg-picker-controls">
                             <input type="file" name="background" id="id_background" accept="image/*" hidden>
                             <button type="button" class="upload-bg-btn" onclick="document.getElementById('id_background').click()">
                                 {% translate "Выбрать файл" %}
                             </button>
-                            <button type="button" class="reset-color-btn" id="reset-bg-btn" title="{% translate 'Сбросить выбор' %}">
-                                ↺
-                            </button>
+                            <button type="button" class="reset-color-btn" id="reset-bg-btn" title="{% translate 'Сбросить выбор' %}">↺</button>
                         </div>
                     </div>
 
-                    <!-- Переключатель закрытого профиля -->
                     <div class="privacy-toggle-container">
                         <div class="privacy-label-group">
                             <label for="closed-profile-checkbox">{% translate "Закрытый профиль" %}</label>
                             <span class="privacy-hint">{% translate "Статистика и цвета видны только друзьям" %}</span>
                         </div>
                         <label class="switch">
-                            <input 
-                                type="checkbox" 
-                                name="closed" 
+                            <input
+                                type="checkbox"
+                                name="closed"
                                 id="closed-profile-checkbox"
                                 {% if profile_obj.closed %}checked{% endif %}
                             >
@@ -159,23 +224,23 @@
                         </label>
                     </div>
 
-                    <div style="margin-top: 10px; text-align: right;">
+                    <div class="reset-all-wrap">
                         <button type="button" id="reset-all-colors-btn" class="reset-all-btn">
                             {% translate "Сбросить цвета по умолчанию" %}
                         </button>
                     </div>
+
                     <button type="submit" class="save-btn">{% translate "Save Changes" %}</button>
-                    
+
                     {% if message %}
-                        <p class="success-message" style="color: #27ae60; margin-top: 10px;">{% translate "Profile saved successfully!" %}</p>
+                        <p class="success-message">{% translate "Profile saved successfully!" %}</p>
                     {% endif %}
                 {% endif %}
             {% else %}
-                {# Заглушка, если профиль закрыт (closed=True) #}
                 <div class="closed-profile-notice">
-                    <p style="font-size: 1.5rem; margin: 0 0 8px 0;">&#128274;</p>
-                    <p style="margin: 0; font-weight: 600;">{% translate "Этот профиль закрыт" %}</p>
-                    <p style="margin: 6px 0 0 0; font-size: 0.85rem; opacity: 0.8;">
+                    <p class="closed-icon">&#128274;</p>
+                    <p class="closed-title">{% translate "Этот профиль закрыт" %}</p>
+                    <p class="closed-subtitle">
                         {% translate "Добавьте пользователя в друзья, чтобы увидеть статистику." %}
                     </p>
                 </div>
@@ -184,14 +249,13 @@
         {% if not target_profile or is_owner %}
         </form>
 
-        <hr class="divider" style="margin-top: 20px;">
+        <hr class="divider logout-divider">
         <form method="POST" action="{% url 'logout' %}">
             {% csrf_token %}
             <button type="submit" class="logout-btn">{% translate "Log Out from Account" %}</button>
         </form>
         {% elif user.is_authenticated %}
-            {# Кнопки дружбы при просмотре чужого профиля #}
-            <hr class="divider" style="margin-top: 20px;">
+            <hr class="divider logout-divider">
             {% if is_friend %}
                 <form method="POST" action="/users/remove-friend/{{ profile_obj.id }}/">
                     {% csrf_token %}
@@ -205,7 +269,7 @@
             {% else %}
                 <form method="POST" action="/users/send-request/{{ profile_obj.id }}/">
                     {% csrf_token %}
-                    <button type="submit" class="save-btn" style="margin-top: 0;">{% translate "Добавить в друзья" %}</button>
+                    <button type="submit" class="save-btn save-btn--inline">{% translate "Добавить в друзья" %}</button>
                 </form>
             {% endif %}
         {% endif %}
@@ -216,7 +280,7 @@
 <style>
     :root {
         --last-move-color: {{ profile_obj.completed_move_color|default:'#76cc26' }};
-        --hint-color: {{ profile_obj.move_highlight_color|default:'#8b5cf6' }};
+        --hint-color: {{ profile_obj.move_highlight_color|default:'#76cc26' }};
     }
 </style>
 

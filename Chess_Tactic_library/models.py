@@ -14,6 +14,8 @@ class UserProfile(models.Model): # Убедитесь, что класс наз�
     friends = models.ManyToManyField('self', blank=True)
     closed = models.BooleanField(default=False)
     background = models.ImageField(upload_to='backgrounds/', blank=True, null=True)
+    lichess_account = models.URLField(max_length=500, blank=True, null=True)
+    chesscom_account = models.URLField(max_length=500, blank=True, null=True)
 
     def __str__(self):
         return self.user.username
