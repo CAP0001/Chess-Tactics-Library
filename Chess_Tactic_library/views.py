@@ -1,15 +1,21 @@
-from django.urls import reverse_lazy
-from django.views.generic import FormView, CreateView, ListView, DetailView
-from django.core.paginator import Paginator
-from django.shortcuts import get_object_or_404, render, redirect
-from django.contrib.auth.forms import UserCreationForm
-from .forms import LoginForm, UpdateProfileForm
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth import authenticate, login, logout
 import json
+
+from django.contrib.auth import authenticate, get_user_model, login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.db.models import Count
 from django.http import JsonResponse
-from .models import Game, ChessTactic, FriendRequest, UserProfile, ChessPuzzles
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
+from django.views.generic import CreateView, DetailView, FormView
+
+from django.db.models import Count, Q
+from .models import Conversation, Message
+from .forms import LoginForm, UpdateProfileForm
+from .models import ChessPuzzles, ChessTactic, Conversation, FriendRequest, Game, Message, UserProfile
+
+User = get_user_model()
 
 
 def update_game(request, game_id):
@@ -50,6 +56,7 @@ def profile(request):
         "user_profile": user_profile
     })
 
+
 def user_profile_context(request):
     if request.user.is_authenticated:
         profile, _ = UserProfile.objects.get_or_create(user=request.user)
@@ -80,9 +87,8 @@ class LoginView(FormView):
         if user is not None:
             login(self.request, user)
             return super().form_valid(form)
-        else:
-            form.add_error(None, 'Невірний логін або пароль')
-            return self.form_invalid(form)
+        form.add_error(None, 'Невірний логін або пароль')
+        return self.form_invalid(form)
 
 
 class TacticDetailView(DetailView):
@@ -137,6 +143,8 @@ def reset_board_colors(request):
         return JsonResponse({'status': 'ok'})
     return JsonResponse({'status': 'error'}, status=400)
 
+
+
 @login_required(login_url='/login/')
 def users_list(request):
     all_profiles = UserProfile.objects.select_related('user').all()
@@ -145,24 +153,38 @@ def users_list(request):
     incoming_requests = FriendRequest.objects.none()
     sent_request_user_ids = []
     other_users = all_profiles
+    unread_by_user_id = {}
 
     if request.user.is_authenticated:
         current_profile = all_profiles.filter(user=request.user).first()
         if current_profile:
             friends = current_profile.friends.select_related('user').all()
 
-            # Входящие заявки в друзья
             incoming_requests = FriendRequest.objects.filter(to_user=current_profile).select_related('from_user__user')
             incoming_user_ids = list(incoming_requests.values_list('from_user_id', flat=True))
 
-            # Исходящие заявки (кому мы уже кинули запрос)
             sent_request_user_ids = list(
                 FriendRequest.objects.filter(from_user=current_profile).values_list('to_user_id', flat=True)
             )
 
-            # Исключаем себя, друзей и тех, кто уже кинул нам заявку
             exclude_ids = [current_profile.id] + list(friends.values_list('id', flat=True)) + incoming_user_ids
             other_users = all_profiles.exclude(id__in=exclude_ids)
+
+        # Непрочитанные сообщения от каждого пользователя
+        unread_qs = (
+            Message.objects.filter(
+                conversation__participants=request.user,
+                is_read=False,
+            )
+            .exclude(sender=request.user)
+            .values('sender_id')
+            .annotate(cnt=Count('id'))
+        )
+        unread_by_user_id = {row['sender_id']: row['cnt'] for row in unread_qs}
+
+    # Прикрепляем unread_count к каждому профилю для удобного вывода в шаблоне
+    for p in all_profiles:
+        p.unread_count = unread_by_user_id.get(p.user_id, 0)
 
     context = {
         'current_profile': current_profile,
@@ -172,6 +194,21 @@ def users_list(request):
         'other_users': other_users,
     }
     return render(request, 'users.html', context)
+
+
+@login_required
+def unread_counts(request):
+    unread_qs = (
+        Message.objects.filter(
+            conversation__participants=request.user,
+            is_read=False,
+        )
+        .exclude(sender=request.user)
+        .values('sender_id')
+        .annotate(cnt=Count('id'))
+    )
+    counts = {str(row['sender_id']): row['cnt'] for row in unread_qs}
+    return JsonResponse({'counts': counts})
 
 
 @login_required
@@ -227,9 +264,10 @@ def remove_friend(request, profile_id):
     current_profile.friends.remove(target_profile)
     return redirect('Users')
 
+
 def check_friend_profile(request, profile_id):
     target_profile = get_object_or_404(UserProfile, id=profile_id)
-    
+
     is_owner = request.user.is_authenticated and target_profile.user == request.user
     is_friend = False
     has_sent_request = False
@@ -249,5 +287,94 @@ def check_friend_profile(request, profile_id):
         'can_view': can_view,
     })
 
+
+def get_or_create_dm(user_a, user_b):
+    conv = (
+        Conversation.objects.annotate(p_count=Count("participants"))
+        .filter(p_count=2, participants=user_a)
+        .filter(participants=user_b)
+        .first()
+    )
+    if not conv:
+        conv = Conversation.objects.create()
+        conv.participants.add(user_a, user_b)
+    return conv
+
+
+@login_required
+def chat_view(request, user_id):
+    other_user = get_object_or_404(User, pk=user_id)
+    conv = get_or_create_dm(request.user, other_user)
+
+    conv.messages.filter(sender=other_user, is_read=False).update(is_read=True)
+
+    messages = conv.messages.select_related("sender")
+    return render(
+        request,
+        "chat.html",
+        {
+            "conversation": conv,
+            "other_user": other_user,
+            "messages": messages,
+        },
+    )
+
+
+@login_required
+@require_POST
+def send_message(request, user_id):
+    other_user = get_object_or_404(User, pk=user_id)
+    conv = get_or_create_dm(request.user, other_user)
+
+    try:
+        data = json.loads(request.body or "{}")
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Invalid JSON"}, status=400)
+
+    text = (data.get("text") or "").strip()
+    if not text:
+        return JsonResponse({"error": "Empty message"}, status=400)
+
+    msg = Message.objects.create(
+        conversation=conv,
+        sender=request.user,
+        text=text,
+    )
+    conv.save(update_fields=["updated_at"])
+
+    return JsonResponse(
+        {
+            "id": msg.id,
+            "sender_id": msg.sender_id,
+            "text": msg.text,
+            "created_at": msg.created_at.strftime("%H:%M"),
+        },
+        status=201,
+    )
+
+
+@login_required
+def poll_messages(request, user_id):
+    other_user = get_object_or_404(User, pk=user_id)
+    conv = get_or_create_dm(request.user, other_user)
+
+    try:
+        after_id = max(0, int(request.GET.get("after_id", 0)))
+    except (TypeError, ValueError):
+        after_id = 0
+
+    qs = conv.messages.filter(id__gt=after_id).select_related("sender")
+    qs.filter(sender=other_user, is_read=False).update(is_read=True)
+
+    items = [
+        {
+            "id": m.id,
+            "sender_id": m.sender_id,
+            "text": m.text,
+            "created_at": m.created_at.strftime("%H:%M"),
+        }
+        for m in qs
+    ]
+    return JsonResponse({"messages": items})
 # CAP
 # 5455

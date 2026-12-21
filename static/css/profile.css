@@ -229,7 +229,7 @@ body.light-theme .empty-avatar-circle {
     gap: 6px;
 }
 
-/* Иконка сайта справа от поля ввода (компактная, со скруглением) */
+/* Иконка-ссылка сайта справа внутри поля ввода */
 .input-with-icon {
     position: relative;
     display: flex;
@@ -240,24 +240,41 @@ body.light-theme .empty-avatar-circle {
     padding-right: 54px;
 }
 
-.field-site-icon {
+.field-site-link {
     position: absolute;
     top: 5px;
     right: 5px;
     bottom: 5px;
     height: calc(100% - 10px);
-    width: auto;
     aspect-ratio: 1 / 1;
-    object-fit: cover;
-    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 2;
     background-color: #1f2937;
     border: 1px solid #374151;
     border-radius: 7px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.15s ease;
 }
 
-body.light-theme .field-site-icon {
+.field-site-link:hover {
+    border-color: #3b82f6;
+}
+
+body.light-theme .field-site-link {
     background-color: #f3f4f6;
     border-color: #d1d5db;
+}
+
+.field-site-link .field-site-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    display: block;
 }
 
 .chess-links {

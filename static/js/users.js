@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const friendForm = document.getElementById('friendForm');
     const friendActionBtn = document.getElementById('friendActionBtn');
     const viewProfileBtn = document.getElementById('viewProfileBtn');
+    const messageUserBtn = document.getElementById('messageUserBtn');
 
     if (!modal) return;
 
@@ -16,12 +17,23 @@ document.addEventListener('DOMContentLoaded', () => {
             const avatar = card.dataset.avatar;
             const status = card.dataset.status;
             const profileUrl = card.dataset.profileUrl;
+            const chatUrl = card.dataset.chatUrl;
 
             modalUsername.textContent = username;
             modalAvatar.src = avatar;
 
             if (viewProfileBtn && profileUrl) {
                 viewProfileBtn.href = profileUrl;
+            }
+
+            if (messageUserBtn) {
+                if (chatUrl) {
+                    messageUserBtn.href = chatUrl;
+                    messageUserBtn.style.display = '';
+                } else {
+                    messageUserBtn.href = '#';
+                    messageUserBtn.style.display = 'none';
+                }
             }
 
             if (friendForm && friendActionBtn) {
@@ -63,4 +75,41 @@ document.addEventListener('DOMContentLoaded', () => {
             closeModal();
         }
     });
+    const refreshUnreadBadges = async () => {
+        if (document.hidden) return;
+        try {
+            const res = await fetch('/chat/unread-counts/', { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            const counts = data.counts || {};
+    
+            document.querySelectorAll('.clickable-card[data-user-id]').forEach(card => {
+                const uid = card.dataset.userId;
+                const badge = card.querySelector('.unread-badge');
+                if (!badge) return;
+    
+                const n = Number(counts[uid] || 0);
+                if (n > 0) {
+                    const prev = Number(badge.textContent || 0);
+                    badge.textContent = n > 99 ? '99+' : String(n);
+                    badge.hidden = false;
+                    if (n !== prev) {
+                        badge.style.animation = 'none';
+                        badge.offsetHeight;
+                        badge.style.animation = '';
+                    }
+                } else {
+                    badge.textContent = '';
+                    badge.hidden = true;
+                }
+            });
+        } catch {
+            // игнорируем временные ошибки сети
+        }
+    };
+    
+    refreshUnreadBadges();
+    setInterval(refreshUnreadBadges, 3000);
+    
 });
+

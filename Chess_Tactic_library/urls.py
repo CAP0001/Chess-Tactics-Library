@@ -18,4 +18,9 @@ urlpatterns = [
     path('users/decline-request/<int:request_id>/', views.decline_friend_request, name='decline_friend_request'),
     path('users/remove-friend/<int:profile_id>/', views.remove_friend, name='remove_friend'),
     path('users/check-friend-profile/<int:profile_id>/', views.check_friend_profile, name='check_friend_profile'),
+    path("chat/<int:user_id>/", views.chat_view, name="chat_with_user"),
+    path("chat/<int:user_id>/send/", views.send_message, name="chat_send"),
+    path("chat/<int:user_id>/poll/", views.poll_messages, name="chat_poll"),
+    path('chat/unread-counts/', views.unread_counts, name='chat_unread_counts'),
+
 ]

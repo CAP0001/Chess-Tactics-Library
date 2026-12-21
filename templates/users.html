@@ -32,7 +32,7 @@
             <h3 class="section-title">ЗАПРОСЫ В ДРУЗЬЯ ({{ incoming_requests.count }})</h3>
             <div class="users-grid">
                 {% for req in incoming_requests %}
-                    <div class="user-card request-card">
+                    <div class="user-card request-card" data-user-id="{{ req.from_user.user.id }}">
                         {% if req.from_user.avatar %}
                             <img src="{{ req.from_user.avatar.url }}" alt="{{ req.from_user.user.username }}" class="user-avatar">
                         {% else %}
@@ -55,6 +55,10 @@
                                 </form>
                             </div>
                         </div>
+
+                        <span class="unread-badge"{% if not req.from_user.unread_count %} hidden{% endif %}>
+                            {% if req.from_user.unread_count %}{{ req.from_user.unread_count }}{% endif %}
+                        </span>
                     </div>
                 {% endfor %}
             </div>
@@ -68,16 +72,21 @@
             {% for profile in friends %}
                 <div class="user-card clickable-card"
                      data-id="{{ profile.id }}"
+                     data-user-id="{{ profile.user.id }}"
                      data-username="{{ profile.user.username }}"
                      data-avatar="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
                      data-status="friend"
-                     data-profile-url="{% url 'check_friend_profile' profile.id %}">
+                     data-profile-url="{% url 'check_friend_profile' profile.id %}"
+                     data-chat-url="{% url 'chat_with_user' profile.user.id %}">
                     {% if profile.avatar %}
                         <img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% else %}
                         <img src="{% static 'img/default.png' %}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% endif %}
                     <span class="user-name">{{ profile.user.username }}</span>
+                    <span class="unread-badge"{% if not profile.unread_count %} hidden{% endif %}>
+                        {% if profile.unread_count %}{{ profile.unread_count }}{% endif %}
+                    </span>
                 </div>
             {% empty %}
                 <p class="empty-message">У вас пока нет добавленных друзей.</p>
@@ -92,10 +101,12 @@
             {% for profile in other_users %}
                 <div class="user-card clickable-card"
                      data-id="{{ profile.id }}"
+                     data-user-id="{{ profile.user.id }}"
                      data-username="{{ profile.user.username }}"
                      data-avatar="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
                      data-status="{% if profile.id in sent_request_user_ids %}sent{% else %}none{% endif %}"
-                     data-profile-url="{% url 'check_friend_profile' profile.id %}">
+                     data-profile-url="{% url 'check_friend_profile' profile.id %}"
+                     data-chat-url="{% url 'chat_with_user' profile.user.id %}">
                     {% if profile.avatar %}
                         <img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% else %}
@@ -105,6 +116,9 @@
                     {% if profile.id in sent_request_user_ids %}
                         <span class="status-badge">Запрос отправлен</span>
                     {% endif %}
+                    <span class="unread-badge"{% if not profile.unread_count %} hidden{% endif %}>
+                        {% if profile.unread_count %}{{ profile.unread_count }}{% endif %}
+                    </span>
                 </div>
             {% empty %}
                 <p class="empty-message">Других пользователей пока нет.</p>
@@ -130,6 +144,9 @@
                     {% csrf_token %}
                     <button type="submit" id="friendActionBtn" class="modal-btn"></button>
                 </form>
+
+                <!-- Кнопка перехода в чат -->
+                <a id="messageUserBtn" href="#" class="modal-btn btn-message">Написать</a>
             {% else %}
                 <p class="empty-message">Войдите, чтобы добавлять друзей.</p>
             {% endif %}

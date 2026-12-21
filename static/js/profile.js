@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
     // Сброс конкретного поля
     document.querySelectorAll('.reset-color-btn').forEach(btn => {
@@ -23,4 +22,29 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // Синхронизация ссылок на иконках Lichess и Chess.com с вводом пользователя
+    const bindings = [
+        ['id_lichess', 'lichess-site-link'],
+        ['id_chesscom', 'chesscom-site-link'],
+    ];
+
+    bindings.forEach(([inputId, linkId]) => {
+        const input = document.getElementById(inputId);
+        const link = document.getElementById(linkId);
+        if (!input || !link) return;
+
+        const fallback = link.dataset.defaultUrl;
+        const sync = () => {
+            const val = input.value.trim();
+            if (!val) {
+                link.href = fallback;
+                return;
+            }
+            link.href = /^https?:\/\//i.test(val) ? val : `https://${val}`;
+        };
+
+        input.addEventListener('input', sync);
+        sync();
+    });
 });

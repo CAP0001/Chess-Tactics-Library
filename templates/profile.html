@@ -97,13 +97,23 @@
                                     placeholder="https://lichess.org/@/username"
                                     class="custom-input"
                                 >
-                                <img
-                                    src="{% static 'img/lichess.png' %}"
-                                    data-default-src="{% static 'img/lichess.png' %}"
-                                    alt="Lichess"
-                                    class="field-site-icon"
-                                    id="lichess-site-icon"
+                                <a
+                                    href="{{ profile_obj.lichess_account|default:'https://lichess.org' }}"
+                                    data-default-url="https://lichess.org"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="field-site-link"
+                                    id="lichess-site-link"
+                                    title="Lichess"
                                 >
+                                    <img
+                                        src="{% static 'img/lichess.png' %}"
+                                        data-default-src="{% static 'img/lichess.png' %}"
+                                        alt="Lichess"
+                                        class="field-site-icon"
+                                        id="lichess-site-icon"
+                                    >
+                                </a>
                             </div>
                         </div>
 
@@ -118,25 +128,35 @@
                                     placeholder="https://www.chess.com/member/username"
                                     class="custom-input"
                                 >
-                                <img
-                                    src="{% static 'img/chesscom.png' %}"
-                                    data-default-src="{% static 'img/chesscom.png' %}"
-                                    alt="Chess.com"
-                                    class="field-site-icon"
-                                    id="chesscom-site-icon"
+                                <a
+                                    href="{{ profile_obj.chesscom_account|default:'https://www.chess.com' }}"
+                                    data-default-url="https://www.chess.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="field-site-link"
+                                    id="chesscom-site-link"
+                                    title="Chess.com"
                                 >
+                                    <img
+                                        src="{% static 'img/chesscom.png' %}"
+                                        data-default-src="{% static 'img/chesscom.png' %}"
+                                        alt="Chess.com"
+                                        class="field-site-icon"
+                                        id="chesscom-site-icon"
+                                    >
+                                </a>
                             </div>
                         </div>
                     {% elif profile_obj.lichess_account or profile_obj.chesscom_account %}
                         <div class="chess-links">
                             {% if profile_obj.lichess_account %}
-                                <a href="{{ profile_obj.lichess_account }}" target="_blank" rel="noopener noreferrer" class="chess-link-chip">
+                                <a href="{{ profile_obj.lichess_account|default:'https://lichess.org' }}" target="_blank" rel="noopener noreferrer" class="chess-link-chip">
                                     <img src="{% static 'img/lichess.png' %}" alt="" class="chess-chip-icon">
                                     Lichess
                                 </a>
                             {% endif %}
                             {% if profile_obj.chesscom_account %}
-                                <a href="{{ profile_obj.chesscom_account }}" target="_blank" rel="noopener noreferrer" class="chess-link-chip">
+                                <a href="{{ profile_obj.chesscom_account|default:'https://www.chess.com' }}" target="_blank" rel="noopener noreferrer" class="chess-link-chip">
                                     <img src="{% static 'img/chesscom.png' %}" alt="" class="chess-chip-icon">
                                     Chess.com
                                 </a>

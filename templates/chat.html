@@ -1,0 +1,69 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/chat.css' %}">
+
+<div
+    class="tg-chat-shell"
+    data-user-id="{{ other_user.id }}"
+    data-my-id="{{ request.user.id }}"
+    data-send-url="{% url 'chat_send' other_user.id %}"
+    data-poll-url="{% url 'chat_poll' other_user.id %}"
+>
+    <header class="tg-chat-header">
+        <a href="{% url 'Users' %}" class="tg-back-btn" title="Назад к списку">&larr;</a>
+
+        <div class="tg-peer-avatar">
+            {% if other_user.userprofile.avatar %}
+                <img src="{{ other_user.userprofile.avatar.url }}" alt="{{ other_user.username }}">
+            {% else %}
+                <span>{{ other_user.username|first|upper }}</span>
+            {% endif %}
+        </div>
+
+        <div class="tg-peer-meta">
+            <div class="tg-peer-name">{{ other_user.username }}</div>
+            <div class="tg-peer-status" id="peerStatus">личный чат</div>
+        </div>
+    </header>
+
+    <div id="chatMessages" class="tg-messages" role="log" aria-live="polite">
+        {% for m in messages %}
+            <div class="tg-msg-row {% if m.sender_id == request.user.id %}is-out{% else %}is-in{% endif %}" data-id="{{ m.id }}">
+                <div class="tg-bubble">
+                    <div class="tg-bubble-text">{{ m.text }}</div>
+                    <div class="tg-bubble-meta">
+                        <span class="tg-time">{{ m.created_at|date:"H:i" }}</span>
+                        {% if m.sender_id == request.user.id %}
+                            <span class="tg-ticks" title="Отправлено">✓✓</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="tg-empty" id="chatEmptyState">Сообщений пока нет. Напишите первым.</div>
+        {% endfor %}
+    </div>
+
+    <button type="button" id="scrollBottomBtn" class="tg-scroll-bottom" hidden aria-label="Прокрутить вниз">
+        &darr;
+    </button>
+
+    <form id="chatForm" class="tg-composer" autocomplete="off">
+        {% csrf_token %}
+        <textarea
+            id="chatInput"
+            class="tg-input"
+            rows="1"
+            placeholder="Сообщение..."
+            required
+        ></textarea>
+        <button type="submit" id="sendBtn" class="tg-send-btn" title="Отправить">
+            &#10148;
+        </button>
+    </form>
+</div>
+
+<script src="{% static 'js/chat.js' %}" defer></script>
+{% endblock %}
