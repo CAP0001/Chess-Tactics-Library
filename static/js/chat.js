@@ -172,4 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!document.hidden) poll();
     });
     window.addEventListener('beforeunload', () => clearInterval(timer));
+    if (data.blocked_by_other || data.blocked_by_me) {
+        window.location.reload();
+        return;
+    }
 });

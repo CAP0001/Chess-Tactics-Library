@@ -40,7 +40,6 @@
                         {% endif %}
                         
                         <div class="request-info">
-                            <!-- Сделали имя ссылкой на профиль -->
                             <a href="{% url 'check_friend_profile' req.from_user.id %}" class="user-name user-name-link">
                                 {{ req.from_user.user.username }}
                             </a>
@@ -70,12 +69,13 @@
         <h3 class="section-title">ДРУЗЬЯ ({{ friends.count }})</h3>
         <div class="users-grid">
             {% for profile in friends %}
-                <div class="user-card clickable-card"
+                <div class="user-card clickable-card {% if profile.is_blocked %}is-blocked-card{% endif %}"
                      data-id="{{ profile.id }}"
                      data-user-id="{{ profile.user.id }}"
                      data-username="{{ profile.user.username }}"
                      data-avatar="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
                      data-status="friend"
+                     data-blocked="{% if profile.is_blocked %}1{% else %}0{% endif %}"
                      data-profile-url="{% url 'check_friend_profile' profile.id %}"
                      data-chat-url="{% url 'chat_with_user' profile.user.id %}">
                     {% if profile.avatar %}
@@ -84,6 +84,9 @@
                         <img src="{% static 'img/default.png' %}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% endif %}
                     <span class="user-name">{{ profile.user.username }}</span>
+                    {% if profile.is_blocked %}
+                        <span class="status-badge status-blocked">Заблокирован</span>
+                    {% endif %}
                     <span class="unread-badge"{% if not profile.unread_count %} hidden{% endif %}>
                         {% if profile.unread_count %}{{ profile.unread_count }}{% endif %}
                     </span>
@@ -99,12 +102,13 @@
         <h3 class="section-title">ВСЕ ПОЛЬЗОВАТЕЛИ ({{ other_users.count }})</h3>
         <div class="users-grid">
             {% for profile in other_users %}
-                <div class="user-card clickable-card"
+                <div class="user-card clickable-card {% if profile.is_blocked %}is-blocked-card{% endif %}"
                      data-id="{{ profile.id }}"
                      data-user-id="{{ profile.user.id }}"
                      data-username="{{ profile.user.username }}"
                      data-avatar="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'img/default.png' %}{% endif %}"
                      data-status="{% if profile.id in sent_request_user_ids %}sent{% else %}none{% endif %}"
+                     data-blocked="{% if profile.is_blocked %}1{% else %}0{% endif %}"
                      data-profile-url="{% url 'check_friend_profile' profile.id %}"
                      data-chat-url="{% url 'chat_with_user' profile.user.id %}">
                     {% if profile.avatar %}
@@ -113,7 +117,9 @@
                         <img src="{% static 'img/default.png' %}" alt="{{ profile.user.username }}" class="user-avatar">
                     {% endif %}
                     <span class="user-name">{{ profile.user.username }}</span>
-                    {% if profile.id in sent_request_user_ids %}
+                    {% if profile.is_blocked %}
+                        <span class="status-badge status-blocked">Заблокирован</span>
+                    {% elif profile.id in sent_request_user_ids %}
                         <span class="status-badge">Запрос отправлен</span>
                     {% endif %}
                     <span class="unread-badge"{% if not profile.unread_count %} hidden{% endif %}>
@@ -147,6 +153,12 @@
 
                 <!-- Кнопка перехода в чат -->
                 <a id="messageUserBtn" href="#" class="modal-btn btn-message">Написать</a>
+
+                <!-- Кнопка блокировки / разблокировки -->
+                <form id="blockForm" method="POST" action="">
+                    {% csrf_token %}
+                    <button type="submit" id="blockActionBtn" class="modal-btn btn-remove">Заблокировать пользователя</button>
+                </form>
             {% else %}
                 <p class="empty-message">Войдите, чтобы добавлять друзей.</p>
             {% endif %}

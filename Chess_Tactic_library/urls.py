@@ -22,5 +22,6 @@ urlpatterns = [
     path("chat/<int:user_id>/send/", views.send_message, name="chat_send"),
     path("chat/<int:user_id>/poll/", views.poll_messages, name="chat_poll"),
     path('chat/unread-counts/', views.unread_counts, name='chat_unread_counts'),
+    path('users/toggle-block/<int:profile_id>/', views.toggle_block_user, name='toggle_block_user'),
 
 ]

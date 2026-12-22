@@ -482,3 +482,13 @@ body.light-theme .profile-link-badge:hover {
         opacity: 1;
     }
 } 
+
+.is-blocked-card {
+    opacity: 0.72;
+    border: 1px solid rgba(217, 56, 58, 0.55);
+}
+
+.status-blocked {
+    color: #ff8a8c;
+    background-color: rgba(217, 56, 58, 0.2);
+}

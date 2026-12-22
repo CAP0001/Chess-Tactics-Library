@@ -1,0 +1,37 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+<div style="
+    max-width: 520px;
+    margin: 90px auto;
+    padding: 36px 28px;
+    text-align: center;
+    background: #17212b;
+    border: 1px solid #2b3a4a;
+    border-radius: 16px;
+    color: #e8eef5;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+">
+    <div style="font-size: 46px; margin-bottom: 14px;">🚫</div>
+    <h2 style="margin: 0 0 10px; font-size: 22px;">Доступ ограничен</h2>
+    <p style="margin: 0 0 24px; color: #94a3b8; font-size: 15px; line-height: 1.5;">
+        {% if blocked_by_other %}
+            Пользователь <strong>{{ other_user.username }}</strong> заблокировал вас. Вы не можете отправлять ему сообщения.
+        {% else %}
+            Вы заблокировали пользователя <strong>{{ other_user.username }}</strong>. Разблокируйте его в списке пользователей, чтобы продолжить общение.
+        {% endif %}
+    </p>
+    <a href="{% url 'Users' %}" style="
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: 10px;
+        background: #2b7de9;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+    ">
+        Вернуться к пользователям
+    </a>
+</div>
+{% endblock %}

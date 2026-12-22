@@ -16,6 +16,8 @@ class UserProfile(models.Model): # Убедитесь, что класс наз�
     background = models.ImageField(upload_to='backgrounds/', blank=True, null=True)
     lichess_account = models.URLField(max_length=500, blank=True, null=True)
     chesscom_account = models.URLField(max_length=500, blank=True, null=True)
+    blocked_users = models.ManyToManyField('self', symmetrical=False, blank=True, related_name='blocked_by')
+
 
     def __str__(self):
         return self.user.username

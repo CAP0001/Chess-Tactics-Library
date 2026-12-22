@@ -10,10 +10,16 @@ from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DetailView, FormView
 
-from django.db.models import Count, Q
-from .models import Conversation, Message
 from .forms import LoginForm, UpdateProfileForm
-from .models import ChessPuzzles, ChessTactic, Conversation, FriendRequest, Game, Message, UserProfile
+from .models import (
+    ChessPuzzles,
+    ChessTactic,
+    Conversation,
+    FriendRequest,
+    Game,
+    Message,
+    UserProfile,
+)
 
 User = get_user_model()
 
@@ -144,21 +150,30 @@ def reset_board_colors(request):
     return JsonResponse({'status': 'error'}, status=400)
 
 
+def _is_blocked_between(sender_user, receiver_user):
+    sender_profile, _ = UserProfile.objects.get_or_create(user=sender_user)
+    receiver_profile, _ = UserProfile.objects.get_or_create(user=receiver_user)
+    blocked_by_receiver = receiver_profile.blocked_users.filter(id=sender_profile.id).exists()
+    blocked_by_sender = sender_profile.blocked_users.filter(id=receiver_profile.id).exists()
+    return blocked_by_receiver, blocked_by_sender
+
 
 @login_required(login_url='/login/')
 def users_list(request):
-    all_profiles = UserProfile.objects.select_related('user').all()
+    all_profiles = list(UserProfile.objects.select_related('user').all())
     current_profile = None
     friends = UserProfile.objects.none()
     incoming_requests = FriendRequest.objects.none()
     sent_request_user_ids = []
     other_users = all_profiles
     unread_by_user_id = {}
+    blocked_ids = set()
 
     if request.user.is_authenticated:
-        current_profile = all_profiles.filter(user=request.user).first()
+        current_profile = next((p for p in all_profiles if p.user_id == request.user.id), None)
         if current_profile:
             friends = current_profile.friends.select_related('user').all()
+            friend_ids = set(friends.values_list('id', flat=True))
 
             incoming_requests = FriendRequest.objects.filter(to_user=current_profile).select_related('from_user__user')
             incoming_user_ids = list(incoming_requests.values_list('from_user_id', flat=True))
@@ -167,10 +182,11 @@ def users_list(request):
                 FriendRequest.objects.filter(from_user=current_profile).values_list('to_user_id', flat=True)
             )
 
-            exclude_ids = [current_profile.id] + list(friends.values_list('id', flat=True)) + incoming_user_ids
-            other_users = all_profiles.exclude(id__in=exclude_ids)
+            blocked_ids = set(current_profile.blocked_users.values_list('id', flat=True))
 
-        # Непрочитанные сообщения от каждого пользователя
+            exclude_ids = {current_profile.id} | friend_ids | set(incoming_user_ids)
+            other_users = [p for p in all_profiles if p.id not in exclude_ids]
+
         unread_qs = (
             Message.objects.filter(
                 conversation__participants=request.user,
@@ -182,9 +198,9 @@ def users_list(request):
         )
         unread_by_user_id = {row['sender_id']: row['cnt'] for row in unread_qs}
 
-    # Прикрепляем unread_count к каждому профилю для удобного вывода в шаблоне
     for p in all_profiles:
         p.unread_count = unread_by_user_id.get(p.user_id, 0)
+        p.is_blocked = p.id in blocked_ids
 
     context = {
         'current_profile': current_profile,
@@ -192,8 +208,27 @@ def users_list(request):
         'incoming_requests': incoming_requests,
         'sent_request_user_ids': sent_request_user_ids,
         'other_users': other_users,
+        'blocked_profile_ids': list(blocked_ids),
     }
     return render(request, 'users.html', context)
+
+
+@login_required
+@require_POST
+def toggle_block_user(request, profile_id):
+    current_profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    target_profile = get_object_or_404(UserProfile, id=profile_id)
+
+    if current_profile.id != target_profile.id:
+        if current_profile.blocked_users.filter(id=target_profile.id).exists():
+            current_profile.blocked_users.remove(target_profile)
+        else:
+            current_profile.blocked_users.add(target_profile)
+            current_profile.friends.remove(target_profile)
+            FriendRequest.objects.filter(from_user=current_profile, to_user=target_profile).delete()
+            FriendRequest.objects.filter(from_user=target_profile, to_user=current_profile).delete()
+
+    return redirect('Users')
 
 
 @login_required
@@ -216,6 +251,12 @@ def unread_counts(request):
 def send_friend_request(request, profile_id):
     current_profile = get_object_or_404(UserProfile, user=request.user)
     target_profile = get_object_or_404(UserProfile, id=profile_id)
+
+    if (
+        current_profile.blocked_users.filter(id=target_profile.id).exists()
+        or target_profile.blocked_users.filter(id=current_profile.id).exists()
+    ):
+        return redirect('Users')
 
     if current_profile != target_profile and target_profile not in current_profile.friends.all():
         reverse_req = FriendRequest.objects.filter(from_user=target_profile, to_user=current_profile).first()
@@ -241,6 +282,11 @@ def cancel_friend_request(request, profile_id):
 def accept_friend_request(request, request_id):
     current_profile = get_object_or_404(UserProfile, user=request.user)
     friend_request = get_object_or_404(FriendRequest, id=request_id, to_user=current_profile)
+
+    blocked_by_other, blocked_by_me = _is_blocked_between(request.user, friend_request.from_user.user)
+    if blocked_by_other or blocked_by_me:
+        friend_request.delete()
+        return redirect('Users')
 
     current_profile.friends.add(friend_request.from_user)
     friend_request.delete()
@@ -271,12 +317,14 @@ def check_friend_profile(request, profile_id):
     is_owner = request.user.is_authenticated and target_profile.user == request.user
     is_friend = False
     has_sent_request = False
+    blocked_by_target = False
 
     if request.user.is_authenticated and not is_owner:
         current_profile = get_object_or_404(UserProfile, user=request.user)
         is_friend = current_profile.friends.filter(id=target_profile.id).exists()
+        blocked_by_target = target_profile.blocked_users.filter(id=current_profile.id).exists()
 
-    can_view = not target_profile.closed or is_owner or is_friend
+    can_view = (not target_profile.closed or is_owner or is_friend) and not blocked_by_target
 
     return render(request, 'profile.html', {
         'target_profile': target_profile,
@@ -285,6 +333,7 @@ def check_friend_profile(request, profile_id):
         'is_friend': is_friend,
         'has_sent_request': has_sent_request,
         'can_view': can_view,
+        'blocked_by_target': blocked_by_target,
     })
 
 
@@ -304,11 +353,25 @@ def get_or_create_dm(user_a, user_b):
 @login_required
 def chat_view(request, user_id):
     other_user = get_object_or_404(User, pk=user_id)
+    if other_user.id == request.user.id:
+        return redirect('Users')
+
+    blocked_by_other, blocked_by_me = _is_blocked_between(request.user, other_user)
+    if blocked_by_other or blocked_by_me:
+        return render(
+            request,
+            "blocked_user.html",
+            {
+                "other_user": other_user,
+                "blocked_by_other": blocked_by_other,
+                "blocked_by_me": blocked_by_me,
+            },
+        )
+
     conv = get_or_create_dm(request.user, other_user)
-
     conv.messages.filter(sender=other_user, is_read=False).update(is_read=True)
-
     messages = conv.messages.select_related("sender")
+
     return render(
         request,
         "chat.html",
@@ -316,6 +379,8 @@ def chat_view(request, user_id):
             "conversation": conv,
             "other_user": other_user,
             "messages": messages,
+            "blocked_by_other": blocked_by_other,
+            "blocked_by_me": blocked_by_me,
         },
     )
 
@@ -324,6 +389,21 @@ def chat_view(request, user_id):
 @require_POST
 def send_message(request, user_id):
     other_user = get_object_or_404(User, pk=user_id)
+    if other_user.id == request.user.id:
+        return JsonResponse({"error": "Cannot message yourself."}, status=400)
+
+    blocked_by_other, blocked_by_me = _is_blocked_between(request.user, other_user)
+    if blocked_by_other:
+        return JsonResponse(
+            {"error": "Пользователь ограничил отправку сообщений."},
+            status=403,
+        )
+    if blocked_by_me:
+        return JsonResponse(
+            {"error": "Вы заблокировали этого пользователя. Разблокируйте его, чтобы писать."},
+            status=403,
+        )
+
     conv = get_or_create_dm(request.user, other_user)
 
     try:
@@ -357,6 +437,7 @@ def send_message(request, user_id):
 def poll_messages(request, user_id):
     other_user = get_object_or_404(User, pk=user_id)
     conv = get_or_create_dm(request.user, other_user)
+    blocked_by_other, blocked_by_me = _is_blocked_between(request.user, other_user)
 
     try:
         after_id = max(0, int(request.GET.get("after_id", 0)))
@@ -375,6 +456,11 @@ def poll_messages(request, user_id):
         }
         for m in qs
     ]
-    return JsonResponse({"messages": items})
+    return JsonResponse({
+        "messages": items,
+        "blocked_by_other": blocked_by_other,
+        "blocked_by_me": blocked_by_me,
+    })
+
 # CAP
 # 5455
