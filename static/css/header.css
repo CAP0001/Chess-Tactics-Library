@@ -10,6 +10,7 @@
     --text-primary: #edf2f4;
     --text-secondary: #8d99ae;
     --gold-accent: #d4af37;
+    --menu-link-color: #ffffff;
 }
 
 .chess-btn {
@@ -37,6 +38,7 @@ body.light-theme {
     --text-primary: #2b2d42;
     --text-secondary: #555770;
     --gold-accent: #b89728;
+    --menu-link-color: #000000;
 }
 
 body {
@@ -45,7 +47,7 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     min-height: 100vh;
-    transition: background-color 0.3s ease, color 0.3s ease; 
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {
@@ -81,14 +83,17 @@ body {
 
 .menu {
     display: flex;
-    align-items: center; /* выравнивает ссылки и кнопку по одной оси */
+    align-items: center;
     gap: 20px;
 }
 
-
-
+.menu a,
+.menu a:link,
+.menu a:visited,
+.menu a:hover,
+.menu a:active,
 .menu-link {
-    color: var(--text-secondary);
+    color: var(--menu-link-color);
     text-align: center;
     text-decoration: none;
     font-size: 1rem;
@@ -98,9 +103,20 @@ body {
     transition: all 0.3s ease;
 }
 
-.menu-link:hover, .menu-link.active {
-    color: var(--text-primary);
+.menu a:hover,
+.menu a.active,
+.menu-link:hover,
+.menu-link.active {
+    color: var(--menu-link-color);
+    text-decoration: none;
     background-color: rgba(255, 255, 255, 0.08);
+}
+
+body.light-theme .menu a:hover,
+body.light-theme .menu a.active,
+body.light-theme .menu-link:hover,
+body.light-theme .menu-link.active {
+    background-color: rgba(0, 0, 0, 0.06);
 }
 
 .theme-btn {
@@ -112,14 +128,14 @@ body {
     align-items: center;
     justify-content: center;
     align-self: center;
-    line-height: 1; /* убирает лишний зазор от базовой линии шрифта */
+    line-height: 1;
 }
-
 
 .theme-btn img,
 #theme-icon {
-    width: 32px;       /* меняй размер под свой вкус (например, 24px или 40px) */
+    width: 32px;
     height: 32px;
     object-fit: contain;
     display: block;
 }
+

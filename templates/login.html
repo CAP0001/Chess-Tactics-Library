@@ -8,8 +8,8 @@
     <div class="auth-card">
         <div class="auth-header">
             <div class="auth-icon">♟</div>
-            <h2 class="auth-title">Вхід</h2>
-            <p class="auth-subtitle">Увійдіть у свій акаунт, щоб продовжити</p>
+            <h2 class="auth-title">Вход</h2>
+            <p class="auth-subtitle">Войдите в свой аккаунт, чтобы продолжить</p>
         </div>
 
         {% if form.non_field_errors %}
@@ -36,11 +36,11 @@
                 </div>
             {% endfor %}
 
-            <button type="submit" class="auth-btn">Увійти</button>
+            <button type="submit" class="auth-btn">Войти</button>
         </form>
 
         <div class="auth-footer">
-            Немає акаунту? <a href="{% url 'Register' %}">Зареєструватися</a>
+            Нет аккаунта? <a href="{% url 'Register' %}">Зарегистрироваться</a>
         </div>
     </div>
 </div>
