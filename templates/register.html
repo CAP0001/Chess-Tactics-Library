@@ -1,8 +1,47 @@
-<h2>Реєстрація</h2>
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Зареєструватися</button>
-</form>
+{% extends 'header.html' %}
+{% load static %}
 
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
 
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">♔</div>
+            <h2 class="auth-title">Реєстрація</h2>
+            <p class="auth-subtitle">Створіть профіль для задач, друзів і чату</p>
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="auth-alert">
+                {% for err in form.non_field_errors %}{{ err }}{% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" novalidate>
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="auth-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <span class="auth-help">{{ field.help_text|safe }}</span>
+                    {% endif %}
+                    {% if field.errors %}
+                        <ul class="auth-error">
+                            {% for err in field.errors %}<li>{{ err }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="auth-btn">Зареєструватися</button>
+        </form>
+
+        <div class="auth-footer">
+            Вже є акаунт? <a href="{% url 'Login' %}">Увійти</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

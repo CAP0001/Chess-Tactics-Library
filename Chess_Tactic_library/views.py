@@ -93,7 +93,7 @@ class LoginView(FormView):
         if user is not None:
             login(self.request, user)
             return super().form_valid(form)
-        form.add_error(None, 'Невірний логін або пароль')
+        form.add_error(None, 'Неверный логин или пароль')
         return self.form_invalid(form)
 
 
