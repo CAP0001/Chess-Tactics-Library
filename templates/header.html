@@ -4,6 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Chess Tactic Library</title>
+        <link id="favicon" rel="icon" type="image/png" href="{% static 'img/bishop_dark.png' %}">
         <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
     
         <link rel="stylesheet" href="{% static 'css/profile.css' %}">
@@ -33,8 +34,11 @@
         <div class="container header-inner">
             <div class="logo">Chess Tactic Library</div>
             <nav class="menu">
-                <button id="theme-toggle" class="theme-btn" type="button" title="Сменить тему" data-dark-src="{% static 'img/moon.png' %}"
-                data-light-src="{% static 'img/sun.png' %}">
+                <button id="theme-toggle" class="theme-btn" type="button" title="Сменить тему"
+                    data-dark-src="{% static 'img/moon.png' %}"
+                    data-light-src="{% static 'img/sun.png' %}"
+                    data-favicon-dark="{% static 'img/bishop_moon_icon.png' %}"
+                    data-favicon-light="{% static 'img/bishop_sun_icon.png' %}">
                     <img id="theme-icon" src="{% static 'img/moon.png' %}" alt="Тёмная тема">
                 </button>
                 <a href="{% url 'Main' %}">Home</a>
