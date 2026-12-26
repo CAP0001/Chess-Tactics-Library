@@ -45,21 +45,37 @@ def Main(request):
 def profile(request):
     message = ""
     user_profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    available_titles = list(user_profile.unlocked_titles.all())
 
     if request.method == "POST":
         form = UpdateProfileForm(request.POST, request.FILES, user=request.user)
         if form.is_valid():
             form.save()
+
+            title_id = request.POST.get("active_title")
+            if title_id:
+                user_profile.active_title = user_profile.unlocked_titles.filter(pk=title_id).first()
+            else:
+                user_profile.active_title = None
+            user_profile.save(update_fields=["active_title"])
+
             message = "Profile saved successfully!"
             user_profile.refresh_from_db()
+            available_titles = list(user_profile.unlocked_titles.all())
             form = UpdateProfileForm(user=request.user)
     else:
         form = UpdateProfileForm(user=request.user)
 
+    total_items = len(available_titles) + 1  # +1 за Member
+    remainder = total_items % 3
+    empty_title_slots = (3 - remainder) if remainder else 0
+
     return render(request, "profile.html", {
         "form": form,
         "message": message,
-        "user_profile": user_profile
+        "user_profile": user_profile,
+        "available_titles": available_titles,
+        "empty_title_slots_range": range(empty_title_slots),
     })
 
 

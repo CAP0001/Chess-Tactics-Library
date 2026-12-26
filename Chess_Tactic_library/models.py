@@ -6,7 +6,15 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.conf import settings
 
-class UserProfile(models.Model): # Убедитесь, что класс называется именно UserProfile
+class Title(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    css_class = models.CharField(max_length=50, default='status-member')
+
+    def __str__(self):
+        return self.name
+
+
+class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
     move_highlight_color = models.CharField(max_length=7, default='#76cc26')
@@ -18,11 +26,25 @@ class UserProfile(models.Model): # Убедитесь, что класс наз�
     chesscom_account = models.URLField(max_length=500, blank=True, null=True)
     blocked_users = models.ManyToManyField('self', symmetrical=False, blank=True, related_name='blocked_by')
 
+    unlocked_titles = models.ManyToManyField(Title, blank=True, related_name='users_with_title')
+    active_title = models.ForeignKey(
+        Title,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='active_profiles',
+    )
+
+    def get_status(self):
+        if self.active_title:
+            return {
+                'name': self.active_title.name,
+                'class': self.active_title.css_class,
+            }
+        return None
 
     def __str__(self):
         return self.user.username
-
-
 
 class FriendRequest(models.Model):
     from_user = models.ForeignKey(UserProfile, related_name='sent_requests', on_delete=models.CASCADE)

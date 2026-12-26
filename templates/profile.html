@@ -42,12 +42,62 @@
 
                     <div class="status-container">
                         {% with status=profile_obj.get_status %}
-                            {% if status %}
-                                <span class="status-badge {{ status.class }} status-badge--bold">
-                                    [{{ status.name }}]
-                                </span>
+                            {% if not target_profile or is_owner %}
+                                <div class="title-dropdown-wrapper" id="title-dropdown-wrapper">
+                                    <button
+                                        type="button"
+                                        id="title-trigger"
+                                        class="status-trigger"
+                                        aria-expanded="false"
+                                        aria-controls="title-dropdown-menu"
+                                        title="{% translate 'Выбрать титул' %}"
+                                    >
+                                        {% if status %}
+                                            <span class="status-badge {{ status.class }} status-badge--bold" id="active-title-label">
+                                                {{ status.name }}
+                                            </span>
+                                        {% else %}
+                                            <span class="status-default" id="active-title-label">{% translate "Member" %}</span>
+                                        {% endif %}
+                                        <span class="title-caret" aria-hidden="true">▾</span>
+                                    </button>
+
+                                    <div class="title-dropdown-menu" id="title-dropdown-menu" role="menu">
+                                        <button
+                                            type="button"
+                                            class="title-option {% if not profile_obj.active_title %}is-selected{% endif %}"
+                                            data-value=""
+                                            data-label="{% translate 'Member' %}"
+                                            data-css-class=""
+                                        >
+                                            <span>{% translate "Member" %}</span>
+                                        </button>
+
+                                        {% for title in available_titles %}
+                                            <button
+                                                type="button"
+                                                class="title-option {{ title.css_class }} {% if profile_obj.active_title_id == title.id %}is-selected{% endif %}"
+                                                data-value="{{ title.id }}"
+                                                data-label="{{ title.name }}"
+                                                data-css-class="{{ title.css_class }}"
+                                            >
+                                                <span>{{ title.name }}</span>
+                                            </button>
+                                        {% endfor %}
+
+                                        {% for _ in empty_title_slots_range %}
+                                            <div class="title-option title-option--empty" aria-disabled="true">—</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
                             {% else %}
-                                <span class="status-default">{% translate "Member" %}</span>
+                                {% if status %}
+                                    <span class="status-badge {{ status.class }} status-badge--bold">
+                                        {{ status.name }}
+                                    </span>
+                                {% else %}
+                                    <span class="status-default">{% translate "Member" %}</span>
+                                {% endif %}
                             {% endif %}
                         {% endwith %}
 
@@ -85,6 +135,8 @@
                                 class="custom-input"
                             >
                         </div>
+
+                        <input type="hidden" id="id_active_title" name="active_title" value="{{ profile_obj.active_title_id|default:'' }}">
 
                         <div class="input-group">
                             <label for="id_lichess">Lichess URL</label>

@@ -196,7 +196,142 @@ body.light-theme .empty-avatar-circle {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px;
+    align-items: center;
+    gap: 6px;
+}
+
+.title-dropdown-wrapper {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.status-trigger {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 4px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.status-trigger:hover,
+.status-trigger[aria-expanded="true"] {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(156, 163, 175, 0.35);
+}
+
+body.light-theme .status-trigger:hover,
+body.light-theme .status-trigger[aria-expanded="true"] {
+    background-color: rgba(0, 0, 0, 0.06);
+    border-color: rgba(107, 114, 128, 0.35);
+}
+
+.status-trigger:active {
+    transform: scale(0.97);
+}
+
+.status-trigger:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.title-caret {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    line-height: 1;
+}
+
+.title-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    min-width: 340px;
+    max-width: min(520px, 90vw);
+    padding: 8px;
+    border-radius: 12px;
+    background-color: #111827;
+    border: 1px solid #374151;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    z-index: 50;
+    grid-template-columns: repeat(3, minmax(105px, 1fr));
+    gap: 6px;
+}
+
+.title-dropdown-menu.is-open {
+    display: grid;
+}
+
+body.light-theme .title-dropdown-menu {
+    background-color: #ffffff;
+    border-color: #d1d5db;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.title-option {
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #e5e7eb;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+body.light-theme .title-option {
+    background-color: rgba(0, 0, 0, 0.02);
+    color: #1f2937;
+}
+
+button.title-option:hover {
+    background-color: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.45);
+    color: #93c5fd;
+}
+
+body.light-theme button.title-option:hover {
+    background-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.35);
+    color: #1d4ed8;
+}
+
+button.title-option.is-selected {
+    background-color: rgba(59, 130, 246, 0.28);
+    border-color: #3b82f6;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+body.light-theme button.title-option.is-selected {
+    background-color: rgba(59, 130, 246, 0.18);
+    border-color: #2563eb;
+    color: #1e3a8a;
+}
+
+.title-option--empty {
+    background-color: transparent;
+    border-style: dashed;
+    border-color: rgba(107, 114, 128, 0.25);
+    color: #6b7280;
+    cursor: default;
+    user-select: none;
+    opacity: 0.65;
 }
 
 .status-badge {
@@ -674,4 +809,100 @@ body.light-theme .upload-bg-btn {
     margin: 6px 0 0;
     font-size: 0.85rem;
     opacity: 0.8;
+}
+
+/* Alpha — красный с обводкой */
+.status-alpha {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    border: 1px solid #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.25);
+}
+
+/* Beta — жёлтый с обводкой */
+.status-beta {
+    background-color: rgba(234, 179, 8, 0.2);
+    color: #facc15;
+    border: 1px solid #eab308;
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.25);
+}
+
+/* Developer — переливающийся голубой градиент + тонкая обводка */
+.status-developer,
+.status-dev {
+    position: relative;
+    display: inline-block;
+    background-color: rgba(14, 165, 233, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    background-image: linear-gradient(
+        90deg,
+        #38bdf8 0%,
+        #a5f3fc 25%,
+        #0284c7 50%,
+        #7dd3fc 75%,
+        #38bdf8 100%
+    );
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: dev-cyan-shift 3.2s linear infinite;
+}
+
+@keyframes dev-cyan-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 260% 50%;
+    }
+}
+
+/* Светлая тема */
+body.light-theme .status-alpha {
+    background-color: rgba(220, 38, 38, 0.12);
+    color: #b91c1c;
+    border-color: #dc2626;
+}
+
+body.light-theme .status-beta {
+    background-color: rgba(202, 138, 4, 0.14);
+    color: #a16207;
+    border-color: #ca8a04;
+}
+
+body.light-theme .status-developer,
+body.light-theme .status-dev {
+    background-color: rgba(2, 132, 199, 0.1);
+    border-color: rgba(2, 132, 199, 0.55);
+    background-image: linear-gradient(
+        90deg,
+        #0284c7 0%,
+        #38bdf8 25%,
+        #0369a1 50%,
+        #0ea5e9 75%,
+        #0284c7 100%
+    );
+}
+
+/* Подсветка тех же классов внутри выпадающей сетки титулов */
+.title-option.status-alpha {
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.65);
+    background-color: rgba(239, 68, 68, 0.12);
+}
+
+.title-option.status-beta {
+    color: #facc15;
+    border-color: rgba(234, 179, 8, 0.65);
+    background-color: rgba(234, 179, 8, 0.12);
+}
+
+.title-option.status-developer,
+.title-option.status-dev {
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.65);
+    background-color: rgba(14, 165, 233, 0.14);
 }
