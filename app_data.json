@@ -1,0 +1,713 @@
+[
+{
+  "model": "Chess_Tactic_library.title",
+  "pk": 1,
+  "fields": {
+    "name": "Developer",
+    "css_class": "status-developer"
+  }
+},
+{
+  "model": "Chess_Tactic_library.title",
+  "pk": 2,
+  "fields": {
+    "name": "Member",
+    "css_class": "status-member"
+  }
+},
+{
+  "model": "Chess_Tactic_library.title",
+  "pk": 3,
+  "fields": {
+    "name": "Alpha tester",
+    "css_class": "status-alpha"
+  }
+},
+{
+  "model": "Chess_Tactic_library.title",
+  "pk": 4,
+  "fields": {
+    "name": "Beta tester",
+    "css_class": "status-beta"
+  }
+},
+{
+  "model": "Chess_Tactic_library.title",
+  "pk": 5,
+  "fields": {
+    "name": "Tester bot",
+    "css_class": "status-bot"
+  }
+},
+{
+  "model": "Chess_Tactic_library.userprofile",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "Required"
+    ],
+    "avatar": "",
+    "move_highlight_color": "#76cc26",
+    "completed_move_color": "#76cc26",
+    "closed": false,
+    "background": "",
+    "lichess_account": null,
+    "chesscom_account": null,
+    "active_title": 2,
+    "friends": [],
+    "blocked_users": [],
+    "unlocked_titles": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "Chess_Tactic_library.userprofile",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "CAP"
+    ],
+    "avatar": "avatars/Без_названия_8_irhhuJK.png",
+    "move_highlight_color": "#2583cb",
+    "completed_move_color": "#00d5ff",
+    "closed": true,
+    "background": "",
+    "lichess_account": null,
+    "chesscom_account": null,
+    "active_title": 1,
+    "friends": [],
+    "blocked_users": [],
+    "unlocked_titles": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "Chess_Tactic_library.userprofile",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "Random123"
+    ],
+    "avatar": "",
+    "move_highlight_color": "#76cc26",
+    "completed_move_color": "#76cc26",
+    "closed": false,
+    "background": "backgrounds/what-is-space-milky-way-full-width.jpg.thumb.1920.1920.png",
+    "lichess_account": "https://lichess.org/@/Yaromir26052012",
+    "chesscom_account": null,
+    "active_title": 2,
+    "friends": [],
+    "blocked_users": [],
+    "unlocked_titles": [
+      2,
+      5
+    ]
+  }
+},
+{
+  "model": "Chess_Tactic_library.userprofile",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "Tester_bot1"
+    ],
+    "avatar": "",
+    "move_highlight_color": "#76cc26",
+    "completed_move_color": "#76cc26",
+    "closed": false,
+    "background": "",
+    "lichess_account": null,
+    "chesscom_account": null,
+    "active_title": 2,
+    "friends": [],
+    "blocked_users": [],
+    "unlocked_titles": [
+      2
+    ]
+  }
+},
+{
+  "model": "Chess_Tactic_library.userprofile",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "bot1"
+    ],
+    "avatar": "",
+    "move_highlight_color": "#76cc26",
+    "completed_move_color": "#76cc26",
+    "closed": false,
+    "background": "",
+    "lichess_account": null,
+    "chesscom_account": null,
+    "active_title": 5,
+    "friends": [],
+    "blocked_users": [],
+    "unlocked_titles": [
+      2,
+      5
+    ]
+  }
+},
+{
+  "model": "Chess_Tactic_library.game",
+  "pk": 1,
+  "fields": {
+    "fen": "Q2k4/7p/3K4/5p2/8/8/6PP/8 b - - 1 52",
+    "updated_at": "2026-10-29T06:54:29.595Z"
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesstactic",
+  "pk": 3,
+  "fields": {
+    "title": "Caro-kan",
+    "color": "black",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves_sequence": [
+      "e4",
+      "c6",
+      "d4",
+      "d5",
+      {
+        "branchChoices": [
+          {
+            "name": "Классический вариант (3. Nc3 dxe4 4. Nxe4 Bf5)",
+            "moves": [
+              "Nc3",
+              "dxe4",
+              "Nxe4",
+              "Bf5",
+              "Ng3",
+              "Bg6",
+              "h4",
+              "h6",
+              "Nf3",
+              "Nd7"
+            ]
+          },
+          {
+            "name": "Закрытый вариант (3. e5 Bf5)",
+            "moves": [
+              "e5",
+              "Bf5",
+              "Nf3",
+              "e6",
+              "Be2",
+              "c5",
+              "O-O",
+              "Nc6"
+            ]
+          },
+          {
+            "name": "Разменный вариант (3. exd5 cxd5)",
+            "moves": [
+              "exd5",
+              "cxd5",
+              "Bd3",
+              "Nc6",
+              "c3",
+              "Nf6",
+              "Bf4",
+              "Bg4"
+            ]
+          },
+          {
+            "name": "Вариант Алехина (3. Nd2 dxe4 4. Nxe4 Nf6)",
+            "moves": [
+              "Nd2",
+              "dxe4",
+              "Nxe4",
+              "Nf6",
+              "Nxf6+",
+              "gxf6",
+              "c3",
+              "Bf5"
+            ]
+          }
+        ]
+      }
+    ],
+    "description": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesstactic",
+  "pk": 4,
+  "fields": {
+    "title": "London system",
+    "color": "white",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves_sequence": [
+      "d4",
+      "Nf6",
+      "Bf4",
+      "d5",
+      {
+        "branchChoices": [
+          {
+            "name": "Основной план: e3 и c3 (Классический Лондон)",
+            "moves": [
+              "e3",
+              "c5",
+              "c3",
+              "Nc6",
+              "Nf3",
+              "e6",
+              "Nbd2",
+              "Bd6"
+            ]
+          },
+          {
+            "name": "Атакующий план с c4 (Вариант с ранним c4)",
+            "moves": [
+              "Nf3",
+              "e6",
+              "e3",
+              "c5",
+              "c4",
+              "Nc6",
+              "Nc3",
+              "cxd4"
+            ]
+          },
+          {
+            "name": "Ответ черных: c5 (Контратака в центре)",
+            "moves": [
+              "Nf3",
+              "c5",
+              "e3",
+              "Nc6",
+              "c3",
+              "Qb6",
+              "Qb3",
+              "c4"
+            ]
+          }
+        ]
+      }
+    ],
+    "description": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesstactic",
+  "pk": 5,
+  "fields": {
+    "title": "Скандинавская защита",
+    "color": "black",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves_sequence": [
+      "e4",
+      "d5",
+      "exd5",
+      "Qxd5",
+      "Nc3",
+      "Qa5",
+      {
+        "branchChoices": [
+          {
+            "name": "Главная линия: 4. d4 Nf6 5. Nf3 c6",
+            "moves": [
+              "d4",
+              "Nf6",
+              "Nf3",
+              "c6",
+              "Bc4",
+              "Bf5",
+              "O-O",
+              "e6"
+            ]
+          },
+          {
+            "name": "Агрессивный вариант с 4. Bc4 Nf6 5. d3",
+            "moves": [
+              "Bc4",
+              "Nf6",
+              "d3",
+              "Nc6",
+              "Bd2",
+              "Bg4",
+              "f3",
+              "Bf5"
+            ]
+          }
+        ]
+      }
+    ],
+    "description": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesstactic",
+  "pk": 7,
+  "fields": {
+    "title": "Защита Филидора",
+    "color": "black",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves_sequence": [
+      "e4",
+      "e5",
+      "Nf3",
+      "d6",
+      {
+        "branchChoices": [
+          {
+            "name": "Основной вариант (3. d4 exd4 4. Nxd4)",
+            "moves": [
+              "d4",
+              "exd4",
+              "Nxd4",
+              "Nf6",
+              "Nc3",
+              "Be7",
+              "Be2",
+              "O-O"
+            ]
+          },
+          {
+            "name": "Вариант Хэнэма (3. d4 Nd7 - удержание центра)",
+            "moves": [
+              "d4",
+              "Nd7",
+              "Bc4",
+              "c6",
+              "O-O",
+              "Be7",
+              "dxe5",
+              "dxe5"
+            ]
+          },
+          {
+            "name": "Итальянский стиль (3. Bc4 Be7 4. c3)",
+            "moves": [
+              "Bc4",
+              "Be7",
+              "c3",
+              "Nf6",
+              "d3",
+              "O-O",
+              "O-O",
+              "c6"
+            ]
+          }
+        ]
+      }
+    ],
+    "description": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 1,
+  "fields": {
+    "tactic": 3,
+    "title": "Каро-Канн",
+    "color": "black",
+    "task_type": "opening",
+    "fen": "r2q1r1k/pp3pp1/2pbpn1p/7P/3P1B2/5NQ1/PPP2PP1/2KR3R b - - 0 1",
+    "moves_sequence": [
+      "Ne4",
+      "Qh2",
+      "Bxf4",
+      "Qxf4",
+      "Nxf2"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 2,
+  "fields": {
+    "tactic": 3,
+    "title": "Каро-Канн задача 2",
+    "color": "black",
+    "task_type": "tactic",
+    "fen": "r1b1k2r/pp3ppp/4pn2/8/1P1pq3/P4nPP/1BP1NKB1/RN1Q3R b - - 0 1",
+    "moves_sequence": [
+      "Qe3",
+      "Kf1",
+      "Ne4",
+      "Bxd4",
+      "Nxd4",
+      "Bxe4",
+      "Qxe4",
+      "Qxd4",
+      "Qxh1"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 3,
+  "fields": {
+    "tactic": 3,
+    "title": "Каро-Канн задача 3",
+    "color": "white",
+    "task_type": "tactic",
+    "fen": "r1bq4/pp1n1k1r/3bppN1/3p3n/3P1PQN/2P5/PP4PP/R1B2RK1 w - - 0 1",
+    "moves_sequence": [
+      "Ne5+",
+      "Nxe5",
+      "fxe5",
+      "Qg8",
+      "Qxg8+",
+      "Kxg8",
+      "exd6"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 4,
+  "fields": {
+    "tactic": 5,
+    "title": "Скандинавская защита задача 1",
+    "color": "black",
+    "task_type": "tactic",
+    "fen": "1rbq1rk1/p1p1bppp/2Q4B/2P4N/3P4/2P2P2/P5PP/R4RK1 b - - 0 1",
+    "moves_sequence": [
+      "Bb7",
+      "Qa4",
+      "gxh6"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 5,
+  "fields": {
+    "tactic": 5,
+    "title": "Cкандинавская защита задача 2",
+    "color": "white",
+    "task_type": "opening",
+    "fen": "4kbnr/3b1ppp/rq6/1Nppp3/Q7/8/P2P1PPP/1RB1K1NR w - - 0 1",
+    "moves_sequence": [
+      "Qxa6",
+      "Qxa6",
+      "Nc7",
+      "Kd8",
+      "Nxa6"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 6,
+  "fields": {
+    "tactic": 5,
+    "title": "Скандинавская защита задача 3",
+    "color": "white",
+    "task_type": "tactic",
+    "fen": "4rk1r/ppp1b1Rb/3qp2P/4Q3/2BP1n2/2P5/PP3P1P/R3K3 w - - 0 1",
+    "moves_sequence": [
+      "Rf7",
+      "Kxf7",
+      "Qg7"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 7,
+  "fields": {
+    "tactic": 7,
+    "title": "Защита Филидора задача 1",
+    "color": "black",
+    "task_type": "opening",
+    "fen": "r1b1q2k/ppp3pp/5n2/4b1B1/8/2P1Q3/PP4PP/RN3RK1 b - - 0 1",
+    "moves_sequence": [
+      "Bxh2",
+      "Kxh2",
+      "Ng4",
+      "Kg1",
+      "Nxe3"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 8,
+  "fields": {
+    "tactic": 7,
+    "title": "Защита Филидора задача 2",
+    "color": "white",
+    "task_type": "tactic",
+    "fen": "rnbq2nr/ppp1b1p1/5k1p/4p2Q/4PP2/2p5/PP4PP/RNB1K2R w - - 0 1",
+    "moves_sequence": [
+      "fxe5",
+      "Ke6",
+      "Qf5"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 9,
+  "fields": {
+    "tactic": 7,
+    "title": "Защита Филидора задача 3",
+    "color": "white",
+    "task_type": "tactic",
+    "fen": "1k1r2nr/p1p3pp/2p2pb1/3N4/1b1Q2P1/2P1B2P/PP1KBP2/q7 w - - 0 1",
+    "moves_sequence": [
+      "Qxa7",
+      "Kc8",
+      "Qxc7"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 10,
+  "fields": {
+    "tactic": 4,
+    "title": "Лондонская система задача 1",
+    "color": "white",
+    "task_type": "tactic",
+    "fen": "rr4k1/3nppbp/3p1np1/pppP4/4PB2/qP1B1Q1P/P1P2PP1/1R1N1RK1 w - - 0 1",
+    "moves_sequence": [
+      "Bc1",
+      "Qxa2",
+      "Nc3",
+      "Qxb1",
+      "Nxb1"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 11,
+  "fields": {
+    "tactic": 4,
+    "title": "Лондонская защита задача 2",
+    "color": "white",
+    "task_type": "tactic",
+    "fen": "r2qk2r/pp2ppbp/2p2np1/4n3/3P1Bb1/2N5/PPPQBPPP/R3K2R w - - 0 1",
+    "moves_sequence": [
+      "dxe5",
+      "Nh5",
+      "Bxg4",
+      "Nxf4",
+      "Qxf4"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.chesspuzzles",
+  "pk": 12,
+  "fields": {
+    "tactic": 4,
+    "title": "Лондонская система задача 3",
+    "color": "white",
+    "task_type": "tactic",
+    "fen": "r4rk1/pp3qb1/2p3Q1/3p3p/6bR/2P1PNP1/PP3PP1/2K4R w - - 0 1",
+    "moves_sequence": [
+      "Rxg4",
+      "Qxg6",
+      "Rxg6"
+    ],
+    "hint": ""
+  }
+},
+{
+  "model": "Chess_Tactic_library.conversation",
+  "pk": 1,
+  "fields": {
+    "updated_at": "2026-12-21T08:59:13.597Z",
+    "participants": [
+      [
+        "CAP"
+      ],
+      [
+        "Random123"
+      ]
+    ]
+  }
+},
+{
+  "model": "Chess_Tactic_library.conversation",
+  "pk": 2,
+  "fields": {
+    "updated_at": "2026-12-22T11:19:59.475Z",
+    "participants": [
+      [
+        "Required"
+      ],
+      [
+        "CAP"
+      ]
+    ]
+  }
+},
+{
+  "model": "Chess_Tactic_library.message",
+  "pk": 1,
+  "fields": {
+    "conversation": 1,
+    "sender": [
+      "Random123"
+    ],
+    "text": "привет Я!",
+    "created_at": "2026-12-21T08:54:24.045Z",
+    "is_read": true
+  }
+},
+{
+  "model": "Chess_Tactic_library.message",
+  "pk": 2,
+  "fields": {
+    "conversation": 1,
+    "sender": [
+      "CAP"
+    ],
+    "text": "Привет, peasant",
+    "created_at": "2026-12-21T08:59:13.419Z",
+    "is_read": false
+  }
+},
+{
+  "model": "Chess_Tactic_library.message",
+  "pk": 3,
+  "fields": {
+    "conversation": 2,
+    "sender": [
+      "Required"
+    ],
+    "text": "peasant",
+    "created_at": "2026-12-21T08:59:37.377Z",
+    "is_read": true
+  }
+},
+{
+  "model": "Chess_Tactic_library.message",
+  "pk": 4,
+  "fields": {
+    "conversation": 2,
+    "sender": [
+      "CAP"
+    ],
+    "text": "fuck you motherfucker",
+    "created_at": "2026-12-22T11:19:59.293Z",
+    "is_read": false
+  }
+}
+]

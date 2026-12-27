@@ -1,0 +1,87 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$PW4dboNuu6MG3RtdXE9NOt$UPgz4NoJKvHCoCPGYN4915hrJoiatoQq7IWoBo/UK3Q=",
+    "last_login": "2026-12-27T14:11:53.210Z",
+    "is_superuser": false,
+    "username": "Required",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-27T08:48:20.828Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$HgTm8oGZnZcsJJQnwAXxwW$/l3G0FGofLZBL1gumMRtKEUhuobVy4DD+vAdT3FsCwA=",
+    "last_login": "2026-12-27T14:13:46.897Z",
+    "is_superuser": true,
+    "username": "CAP",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-10-29T16:36:00.638Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$mjlvMhNhXo8Dk25ws5l0Ik$Hk5jNzSt22UqlqUBWxizqoeyYVnD7czpaRkP55/jjOw=",
+    "last_login": "2026-12-10T08:38:04.246Z",
+    "is_superuser": false,
+    "username": "Random123",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-10T08:37:55.060Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$2G6sgDnhloyc4E2YmK243c$CJMParHmwQIzilnm5WF3XWtilgEPtDVtcVDoHKxvxcI=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Tester_bot1",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-27T14:12:42.032Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$V04OkjC5Fd0y3SNhkZXCjZ$y1yc/wLjWOQtOoFVPqWpc3Z7HFovJMFPsvrq8AUkjpg=",
+    "last_login": "2026-12-27T14:14:16.264Z",
+    "is_superuser": false,
+    "username": "bot1",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-27T14:13:19.551Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]
