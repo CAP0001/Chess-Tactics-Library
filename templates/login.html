@@ -6,6 +6,18 @@
 
 <div class="auth-page">
     <div class="auth-card">
+    {% if user.is_authenticated %}
+
+        <div class="auth-header">
+            <div class="auth-icon auth-icon--success">✓</div>
+            <h2 class="auth-title">Вы зарегистрированы</h2>
+            <p class="auth-subtitle">Вы уже вошли как <strong>{{ user.username }}</strong></p>
+        </div>
+
+        <a href="/" class="auth-btn auth-btn--link">На главную</a>
+
+    {% else %}
+
         <div class="auth-header">
             <div class="auth-icon">♟</div>
             <h2 class="auth-title">Вход</h2>
@@ -42,6 +54,8 @@
         <div class="auth-footer">
             Нет аккаунта? <a href="{% url 'Register' %}">Зарегистрироваться</a>
         </div>
+
+    {% endif %}
     </div>
 </div>
 {% endblock %}

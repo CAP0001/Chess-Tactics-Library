@@ -159,3 +159,17 @@ body.light-theme .auth-field input {
     border-color: #cbd5e1;
     color: #0f172a;
 }
+
+.auth-icon--success {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    border-color: rgba(74, 222, 128, 0.35);
+}
+
+.auth-btn--link {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+}

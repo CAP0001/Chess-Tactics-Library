@@ -99,7 +99,7 @@
 
     <!-- Остальные пользователи -->
     <div class="section-block">
-        <h3 class="section-title">ВСЕ ПОЛЬЗОВАТЕЛИ ({{ other_users.count }})</h3>
+        <h3 class="section-title">ВСЕ ПОЛЬЗОВАТЕЛИ ({{ other_users|length }})</h3>
         <div class="users-grid">
             {% for profile in other_users %}
                 <div class="user-card clickable-card {% if profile.is_blocked %}is-blocked-card{% endif %}"

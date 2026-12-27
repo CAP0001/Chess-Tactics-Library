@@ -80,10 +80,28 @@ def profile(request):
     })
 
 def user_profile_context(request):
-    if request.user.is_authenticated:
-        profile, _ = UserProfile.objects.get_or_create(user=request.user)
-        return {'user_profile': profile}
-    return {'user_profile': None}
+    if not request.user.is_authenticated:
+        return {'user_profile': None, 'notifications_count': 0}
+
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+
+    unread_messages = (
+        Message.objects.filter(
+            conversation__participants=request.user,
+            is_read=False,
+        )
+        .exclude(sender=request.user)
+        # не считаем тех, кого вы заблокировали, и тех, кто заблокировал вас
+        .exclude(sender__userprofile__blocked_by=profile)
+        .exclude(sender__userprofile__blocked_users=profile)
+        .count()
+    )
+    friend_requests = FriendRequest.objects.filter(to_user=profile).count()
+
+    return {
+        'user_profile': profile,
+        'notifications_count': unread_messages + friend_requests,
+    }
 
 
 def logout_view(request):
@@ -477,6 +495,3 @@ def poll_messages(request, user_id):
         "blocked_by_other": blocked_by_other,
         "blocked_by_me": blocked_by_me,
     })
-
-# CAP
-# 5455
