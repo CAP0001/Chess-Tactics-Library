@@ -45,7 +45,6 @@ def Main(request):
 def profile(request):
     message = ""
     user_profile, _ = UserProfile.objects.get_or_create(user=request.user)
-    available_titles = list(user_profile.unlocked_titles.all())
 
     if request.method == "POST":
         form = UpdateProfileForm(request.POST, request.FILES, user=request.user)
@@ -61,14 +60,16 @@ def profile(request):
 
             message = "Profile saved successfully!"
             user_profile.refresh_from_db()
-            available_titles = list(user_profile.unlocked_titles.all())
             form = UpdateProfileForm(user=request.user)
     else:
         form = UpdateProfileForm(user=request.user)
 
-    total_items = len(available_titles) + 1  # +1 за Member
-    remainder = total_items % 3
-    empty_title_slots = (3 - remainder) if remainder else 0
+    available_titles = list(user_profile.unlocked_titles.all())
+
+    # Без +1, если в шаблоне нет отдельной кнопки "Member"/сброса
+    total_items = len(available_titles)
+    target_slots = max(3, ((total_items + 2) // 3) * 3)
+    empty_title_slots = target_slots - total_items
 
     return render(request, "profile.html", {
         "form": form,
@@ -77,7 +78,6 @@ def profile(request):
         "available_titles": available_titles,
         "empty_title_slots_range": range(empty_title_slots),
     })
-
 
 def user_profile_context(request):
     if request.user.is_authenticated:

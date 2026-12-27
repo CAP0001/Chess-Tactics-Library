@@ -167,3 +167,19 @@ class Message(models.Model):
 
     class Meta:
         ordering = ["created_at"]
+
+#---------------------------SIGNALS-----------------------------------#
+
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from .models import UserProfile, Title
+
+@receiver(post_save, sender=UserProfile)
+def assign_default_member_title(sender, instance, created, **kwargs):
+    if created:
+        member_title = Title.objects.filter(name__iexact="Member").first()
+        if member_title:
+            instance.unlocked_titles.add(member_title)
+            if not instance.active_title:
+                instance.active_title = member_title
+                instance.save(update_fields=["active_title"])

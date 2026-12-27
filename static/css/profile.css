@@ -906,3 +906,31 @@ body.light-theme .status-dev {
     border-color: rgba(56, 189, 248, 0.65);
     background-color: rgba(14, 165, 233, 0.14);
 }
+
+/* Bot — серый с обводкой (тёмная тема по умолчанию) */
+.status-bot {
+    background-color: rgba(156, 163, 175, 0.16);
+    color: #d1d5db;
+    border: 1px solid #9ca3af;
+    box-shadow: 0 0 10px rgba(156, 163, 175, 0.2);
+}
+
+/* Bot — светлая тема */
+body.light-theme .status-bot {
+    background-color: rgba(107, 114, 128, 0.14);
+    color: #4b5563;
+    border-color: #6b7280;
+}
+
+/* Подсветка .status-bot внутри выпадающей сетки титулов */
+.title-option.status-bot {
+    color: #d1d5db;
+    border-color: rgba(156, 163, 175, 0.65);
+    background-color: rgba(156, 163, 175, 0.12);
+}
+
+body.light-theme .title-option.status-bot {
+    color: #4b5563;
+    border-color: rgba(107, 114, 128, 0.55);
+    background-color: rgba(107, 114, 128, 0.1);
+}
