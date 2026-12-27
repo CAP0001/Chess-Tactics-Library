@@ -72,7 +72,7 @@
     "user": [
       "CAP"
     ],
-    "avatar": "avatars/Без_названия_8_irhhuJK.png",
+    "avatar": "avatars/Р‘РµР·_РЅР°Р·РІР°РЅРёСЏ_8_irhhuJK.png",
     "move_highlight_color": "#2583cb",
     "completed_move_color": "#00d5ff",
     "closed": true,
@@ -179,7 +179,7 @@
       {
         "branchChoices": [
           {
-            "name": "Классический вариант (3. Nc3 dxe4 4. Nxe4 Bf5)",
+            "name": "РљР»Р°СЃСЃРёС‡РµСЃРєРёР№ РІР°СЂРёР°РЅС‚ (3. Nc3 dxe4 4. Nxe4 Bf5)",
             "moves": [
               "Nc3",
               "dxe4",
@@ -194,7 +194,7 @@
             ]
           },
           {
-            "name": "Закрытый вариант (3. e5 Bf5)",
+            "name": "Р—Р°РєСЂС‹С‚С‹Р№ РІР°СЂРёР°РЅС‚ (3. e5 Bf5)",
             "moves": [
               "e5",
               "Bf5",
@@ -207,7 +207,7 @@
             ]
           },
           {
-            "name": "Разменный вариант (3. exd5 cxd5)",
+            "name": "Р Р°Р·РјРµРЅРЅС‹Р№ РІР°СЂРёР°РЅС‚ (3. exd5 cxd5)",
             "moves": [
               "exd5",
               "cxd5",
@@ -220,7 +220,7 @@
             ]
           },
           {
-            "name": "Вариант Алехина (3. Nd2 dxe4 4. Nxe4 Nf6)",
+            "name": "Р’Р°СЂРёР°РЅС‚ РђР»РµС…РёРЅР° (3. Nd2 dxe4 4. Nxe4 Nf6)",
             "moves": [
               "Nd2",
               "dxe4",
@@ -253,7 +253,7 @@
       {
         "branchChoices": [
           {
-            "name": "Основной план: e3 и c3 (Классический Лондон)",
+            "name": "РћСЃРЅРѕРІРЅРѕР№ РїР»Р°РЅ: e3 Рё c3 (РљР»Р°СЃСЃРёС‡РµСЃРєРёР№ Р›РѕРЅРґРѕРЅ)",
             "moves": [
               "e3",
               "c5",
@@ -266,7 +266,7 @@
             ]
           },
           {
-            "name": "Атакующий план с c4 (Вариант с ранним c4)",
+            "name": "РђС‚Р°РєСѓСЋС‰РёР№ РїР»Р°РЅ СЃ c4 (Р’Р°СЂРёР°РЅС‚ СЃ СЂР°РЅРЅРёРј c4)",
             "moves": [
               "Nf3",
               "e6",
@@ -279,7 +279,7 @@
             ]
           },
           {
-            "name": "Ответ черных: c5 (Контратака в центре)",
+            "name": "РћС‚РІРµС‚ С‡РµСЂРЅС‹С…: c5 (РљРѕРЅС‚СЂР°С‚Р°РєР° РІ С†РµРЅС‚СЂРµ)",
             "moves": [
               "Nf3",
               "c5",
@@ -301,7 +301,7 @@
   "model": "Chess_Tactic_library.chesstactic",
   "pk": 5,
   "fields": {
-    "title": "Скандинавская защита",
+    "title": "РЎРєР°РЅРґРёРЅР°РІСЃРєР°СЏ Р·Р°С‰РёС‚Р°",
     "color": "black",
     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
     "moves_sequence": [
@@ -314,7 +314,7 @@
       {
         "branchChoices": [
           {
-            "name": "Главная линия: 4. d4 Nf6 5. Nf3 c6",
+            "name": "Р“Р»Р°РІРЅР°СЏ Р»РёРЅРёСЏ: 4. d4 Nf6 5. Nf3 c6",
             "moves": [
               "d4",
               "Nf6",
@@ -327,7 +327,7 @@
             ]
           },
           {
-            "name": "Агрессивный вариант с 4. Bc4 Nf6 5. d3",
+            "name": "РђРіСЂРµСЃСЃРёРІРЅС‹Р№ РІР°СЂРёР°РЅС‚ СЃ 4. Bc4 Nf6 5. d3",
             "moves": [
               "Bc4",
               "Nf6",
@@ -349,7 +349,7 @@
   "model": "Chess_Tactic_library.chesstactic",
   "pk": 7,
   "fields": {
-    "title": "Защита Филидора",
+    "title": "Р—Р°С‰РёС‚Р° Р¤РёР»РёРґРѕСЂР°",
     "color": "black",
     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
     "moves_sequence": [
@@ -360,7 +360,7 @@
       {
         "branchChoices": [
           {
-            "name": "Основной вариант (3. d4 exd4 4. Nxd4)",
+            "name": "РћСЃРЅРѕРІРЅРѕР№ РІР°СЂРёР°РЅС‚ (3. d4 exd4 4. Nxd4)",
             "moves": [
               "d4",
               "exd4",
@@ -373,7 +373,7 @@
             ]
           },
           {
-            "name": "Вариант Хэнэма (3. d4 Nd7 - удержание центра)",
+            "name": "Р’Р°СЂРёР°РЅС‚ РҐСЌРЅСЌРјР° (3. d4 Nd7 - СѓРґРµСЂР¶Р°РЅРёРµ С†РµРЅС‚СЂР°)",
             "moves": [
               "d4",
               "Nd7",
@@ -386,7 +386,7 @@
             ]
           },
           {
-            "name": "Итальянский стиль (3. Bc4 Be7 4. c3)",
+            "name": "РС‚Р°Р»СЊСЏРЅСЃРєРёР№ СЃС‚РёР»СЊ (3. Bc4 Be7 4. c3)",
             "moves": [
               "Bc4",
               "Be7",
@@ -409,7 +409,7 @@
   "pk": 1,
   "fields": {
     "tactic": 3,
-    "title": "Каро-Канн",
+    "title": "РљР°СЂРѕ-РљР°РЅРЅ",
     "color": "black",
     "task_type": "opening",
     "fen": "r2q1r1k/pp3pp1/2pbpn1p/7P/3P1B2/5NQ1/PPP2PP1/2KR3R b - - 0 1",
@@ -428,7 +428,7 @@
   "pk": 2,
   "fields": {
     "tactic": 3,
-    "title": "Каро-Канн задача 2",
+    "title": "РљР°СЂРѕ-РљР°РЅРЅ Р·Р°РґР°С‡Р° 2",
     "color": "black",
     "task_type": "tactic",
     "fen": "r1b1k2r/pp3ppp/4pn2/8/1P1pq3/P4nPP/1BP1NKB1/RN1Q3R b - - 0 1",
@@ -451,7 +451,7 @@
   "pk": 3,
   "fields": {
     "tactic": 3,
-    "title": "Каро-Канн задача 3",
+    "title": "РљР°СЂРѕ-РљР°РЅРЅ Р·Р°РґР°С‡Р° 3",
     "color": "white",
     "task_type": "tactic",
     "fen": "r1bq4/pp1n1k1r/3bppN1/3p3n/3P1PQN/2P5/PP4PP/R1B2RK1 w - - 0 1",
@@ -472,7 +472,7 @@
   "pk": 4,
   "fields": {
     "tactic": 5,
-    "title": "Скандинавская защита задача 1",
+    "title": "РЎРєР°РЅРґРёРЅР°РІСЃРєР°СЏ Р·Р°С‰РёС‚Р° Р·Р°РґР°С‡Р° 1",
     "color": "black",
     "task_type": "tactic",
     "fen": "1rbq1rk1/p1p1bppp/2Q4B/2P4N/3P4/2P2P2/P5PP/R4RK1 b - - 0 1",
@@ -489,7 +489,7 @@
   "pk": 5,
   "fields": {
     "tactic": 5,
-    "title": "Cкандинавская защита задача 2",
+    "title": "CРєР°РЅРґРёРЅР°РІСЃРєР°СЏ Р·Р°С‰РёС‚Р° Р·Р°РґР°С‡Р° 2",
     "color": "white",
     "task_type": "opening",
     "fen": "4kbnr/3b1ppp/rq6/1Nppp3/Q7/8/P2P1PPP/1RB1K1NR w - - 0 1",
@@ -508,7 +508,7 @@
   "pk": 6,
   "fields": {
     "tactic": 5,
-    "title": "Скандинавская защита задача 3",
+    "title": "РЎРєР°РЅРґРёРЅР°РІСЃРєР°СЏ Р·Р°С‰РёС‚Р° Р·Р°РґР°С‡Р° 3",
     "color": "white",
     "task_type": "tactic",
     "fen": "4rk1r/ppp1b1Rb/3qp2P/4Q3/2BP1n2/2P5/PP3P1P/R3K3 w - - 0 1",
@@ -525,7 +525,7 @@
   "pk": 7,
   "fields": {
     "tactic": 7,
-    "title": "Защита Филидора задача 1",
+    "title": "Р—Р°С‰РёС‚Р° Р¤РёР»РёРґРѕСЂР° Р·Р°РґР°С‡Р° 1",
     "color": "black",
     "task_type": "opening",
     "fen": "r1b1q2k/ppp3pp/5n2/4b1B1/8/2P1Q3/PP4PP/RN3RK1 b - - 0 1",
@@ -544,7 +544,7 @@
   "pk": 8,
   "fields": {
     "tactic": 7,
-    "title": "Защита Филидора задача 2",
+    "title": "Р—Р°С‰РёС‚Р° Р¤РёР»РёРґРѕСЂР° Р·Р°РґР°С‡Р° 2",
     "color": "white",
     "task_type": "tactic",
     "fen": "rnbq2nr/ppp1b1p1/5k1p/4p2Q/4PP2/2p5/PP4PP/RNB1K2R w - - 0 1",
@@ -561,7 +561,7 @@
   "pk": 9,
   "fields": {
     "tactic": 7,
-    "title": "Защита Филидора задача 3",
+    "title": "Р—Р°С‰РёС‚Р° Р¤РёР»РёРґРѕСЂР° Р·Р°РґР°С‡Р° 3",
     "color": "white",
     "task_type": "tactic",
     "fen": "1k1r2nr/p1p3pp/2p2pb1/3N4/1b1Q2P1/2P1B2P/PP1KBP2/q7 w - - 0 1",
@@ -578,7 +578,7 @@
   "pk": 10,
   "fields": {
     "tactic": 4,
-    "title": "Лондонская система задача 1",
+    "title": "Р›РѕРЅРґРѕРЅСЃРєР°СЏ СЃРёСЃС‚РµРјР° Р·Р°РґР°С‡Р° 1",
     "color": "white",
     "task_type": "tactic",
     "fen": "rr4k1/3nppbp/3p1np1/pppP4/4PB2/qP1B1Q1P/P1P2PP1/1R1N1RK1 w - - 0 1",
@@ -597,7 +597,7 @@
   "pk": 11,
   "fields": {
     "tactic": 4,
-    "title": "Лондонская защита задача 2",
+    "title": "Р›РѕРЅРґРѕРЅСЃРєР°СЏ Р·Р°С‰РёС‚Р° Р·Р°РґР°С‡Р° 2",
     "color": "white",
     "task_type": "tactic",
     "fen": "r2qk2r/pp2ppbp/2p2np1/4n3/3P1Bb1/2N5/PPPQBPPP/R3K2R w - - 0 1",
@@ -616,7 +616,7 @@
   "pk": 12,
   "fields": {
     "tactic": 4,
-    "title": "Лондонская система задача 3",
+    "title": "Р›РѕРЅРґРѕРЅСЃРєР°СЏ СЃРёСЃС‚РµРјР° Р·Р°РґР°С‡Р° 3",
     "color": "white",
     "task_type": "tactic",
     "fen": "r4rk1/pp3qb1/2p3Q1/3p3p/6bR/2P1PNP1/PP3PP1/2K4R w - - 0 1",
@@ -666,7 +666,7 @@
     "sender": [
       "Random123"
     ],
-    "text": "привет Я!",
+    "text": "РїСЂРёРІРµС‚ РЇ!",
     "created_at": "2026-12-21T08:54:24.045Z",
     "is_read": true
   }
@@ -679,7 +679,7 @@
     "sender": [
       "CAP"
     ],
-    "text": "Привет, peasant",
+    "text": "РџСЂРёРІРµС‚, peasant",
     "created_at": "2026-12-21T08:59:13.419Z",
     "is_read": false
   }
