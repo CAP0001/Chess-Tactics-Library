@@ -17,6 +17,7 @@ class Title(models.Model):
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
+    description = models.TextField(max_length=500, blank=True, default='')
     move_highlight_color = models.CharField(max_length=7, default='#76cc26')
     completed_move_color = models.CharField(max_length=7, default='#76cc26')
     friends = models.ManyToManyField('self', blank=True)

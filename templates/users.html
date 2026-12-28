@@ -146,13 +146,14 @@
             <a id="viewProfileBtn" href="#" class="modal-btn btn-profile">Посмотреть профиль</a>
 
             {% if user.is_authenticated %}
+                <!-- Кнопка перехода в чат -->
+                <a id="messageUserBtn" href="#" class="modal-btn btn-message">Написать</a>
+
+                <!-- Кнопка дружбы -->
                 <form id="friendForm" method="POST" action="">
                     {% csrf_token %}
                     <button type="submit" id="friendActionBtn" class="modal-btn"></button>
                 </form>
-
-                <!-- Кнопка перехода в чат -->
-                <a id="messageUserBtn" href="#" class="modal-btn btn-message">Написать</a>
 
                 <!-- Кнопка блокировки / разблокировки -->
                 <form id="blockForm" method="POST" action="">

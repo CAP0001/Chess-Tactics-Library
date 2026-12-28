@@ -116,6 +116,26 @@
 
                     {% if not target_profile or is_owner %}
                         <div class="input-group">
+                            <label for="id_description">{% translate "Описание" %}</label>
+                            <textarea
+                                id="id_description"
+                                name="description"
+                                class="custom-input"
+                                rows="4"
+                                maxlength="500"
+                                style="resize: vertical;"
+                                placeholder="{% translate 'Расскажите о себе' %}"
+                            >{{ profile_obj.description }}</textarea>
+                        </div>
+                    {% elif profile_obj.description %}
+                        <div class="input-group">
+                            <label>{% translate "Описание" %}</label>
+                            <p>{{ profile_obj.description|linebreaksbr }}</p>
+                        </div>
+                    {% endif %}
+
+                    {% if not target_profile or is_owner %}
+                        <div class="input-group">
                             <label for="id_email">{% translate "Email Address" %}</label>
                             <input
                                 id="id_email"

@@ -11,6 +11,7 @@ class LoginForm(forms.Form):
 class UpdateProfileForm(forms.Form):
     username = forms.CharField(max_length=150, required=True)
     email = forms.EmailField(required=False)
+    description = forms.CharField(max_length=500, required=False)
     avatar = forms.ImageField(required=False)
     background = forms.ImageField(required=False)
     move_highlight_color = forms.CharField(max_length=7, required=False)
@@ -28,6 +29,7 @@ class UpdateProfileForm(forms.Form):
             self.fields['email'].initial = self.user.email
 
             profile, _ = UserProfile.objects.get_or_create(user=self.user)
+            self.fields['description'].initial = profile.description
             self.fields['lichess_account'].initial = profile.lichess_account
             self.fields['chesscom_account'].initial = profile.chesscom_account
             self.fields['move_highlight_color'].initial = profile.move_highlight_color
@@ -60,6 +62,7 @@ class UpdateProfileForm(forms.Form):
         if completed_color:
             profile.completed_move_color = completed_color
 
+        profile.description = self.cleaned_data.get('description', '')
         profile.chesscom_account = self.cleaned_data.get('chesscom_account') or None
         profile.lichess_account = self.cleaned_data.get('lichess_account') or None
         profile.closed = bool(self.cleaned_data.get('closed', False))

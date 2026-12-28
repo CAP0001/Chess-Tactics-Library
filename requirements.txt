@@ -5,4 +5,4 @@ dj-database-url
 psycopg[binary]
 Pillow
 django-modeltranslation
-django-cloudinary-storage
+django-cloudinary-storage'
