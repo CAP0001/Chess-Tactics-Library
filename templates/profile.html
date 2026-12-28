@@ -130,7 +130,7 @@
                     {% elif profile_obj.description %}
                         <div class="input-group">
                             <label>{% translate "Описание" %}</label>
-                            <p>{{ profile_obj.description|linebreaksbr }}</p>
+                            <div class="description-box">{{ profile_obj.description|linebreaksbr }}</div>
                         </div>
                     {% endif %}
 

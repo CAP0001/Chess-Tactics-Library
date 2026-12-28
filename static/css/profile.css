@@ -934,3 +934,21 @@ body.light-theme .title-option.status-bot {
     border-color: rgba(107, 114, 128, 0.55);
     background-color: rgba(107, 114, 128, 0.1);
 }
+
+/* Описание при просмотре чужого профиля */
+.profile-card .description-box {
+    padding: 12px 14px;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    background-color: #111827;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere; /* длинные слова не вылезают за рамку */
+}
+
+body.light-theme .profile-card .description-box {
+    color: #1f2937;
+    background-color: #f9fafb;
+    border-color: #d1d5db;
+}
