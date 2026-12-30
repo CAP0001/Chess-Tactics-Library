@@ -1,4 +1,4 @@
-from django.db import models
+﻿from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django import forms
@@ -68,6 +68,7 @@ class Game(models.Model):
   def __str__(self):
     return f'Game {self.id} - {self.updated_at}'
 
+
 class ChessTactic(models.Model):
     COLOR_CHOICES = [
         ('white', 'За белых'),
@@ -130,8 +131,7 @@ class ChessPuzzles(models.Model):
 
     def __str__(self):
         return f'{self.title} ({self.get_task_type_display()})'
-
-@receiver(post_save, sender=User)
+receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):
     if created:
         UserProfile.objects.create(user=instance)
