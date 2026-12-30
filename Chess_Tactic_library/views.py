@@ -170,7 +170,7 @@ def chess_board_view(request):
         'move_highlight_color': move_highlight_color,
         'completed_move_color': completed_move_color
     }
-    return render(request, 'board.html', context)
+    return render(request, 'openings.html', context)
 
 
 @login_required

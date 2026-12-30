@@ -1,0 +1,46 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/openings.css' %}">
+
+<div class="openings-page">
+    <h1>Интерактивные дебюты</h1>
+    <p class="openings-subtitle">Выберите сторону и начните изучение</p>
+
+    <input type="search" id="opening-search" class="openings-search" placeholder="Поиск дебюта..." aria-label="Поиск дебюта">
+
+    <div class="openings-grid">
+        <section class="openings-card is-white">
+            <h3>♔ За белых <span>{{ white_tactics|length }}</span></h3>
+            <div class="openings-list">
+                {% for tactic in white_tactics %}
+                    <a href="{% url 'tactic_detail' tactic.pk %}" class="opening-item">{{ tactic.title }}</a>
+                {% empty %}
+                    <p>Пока нет дебютов за белых</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="openings-card is-black">
+            <h3>♟ За черных <span>{{ black_tactics|length }}</span></h3>
+            <div class="openings-list">
+                {% for tactic in black_tactics %}
+                    <a href="{% url 'tactic_detail' tactic.pk %}" class="opening-item">{{ tactic.title }}</a>
+                {% empty %}
+                    <p>Пока нет дебютов за черных</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+    document.getElementById('opening-search').addEventListener('input', function () {
+        const query = this.value.trim().toLowerCase();
+        document.querySelectorAll('.opening-item').forEach(function (item) {
+            item.hidden = !item.textContent.toLowerCase().includes(query);
+        });
+    });
+</script>
+{% endblock %}
