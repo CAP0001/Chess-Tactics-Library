@@ -2,7 +2,9 @@
 {% load static %}
 
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/tactic_detail.css' %}">
+<style>
+    #play-bot[hidden] { display: none; }
+</style>
 
 <div class="chess-tactic-wrapper">
     <div class="chess-content-container">
@@ -33,6 +35,10 @@
                     <span id="step-info" class="chess-step-info">Шаг 0</span>
                     <button id="next-btn" class="chess-btn">Вперед ▶</button>
                 </div>
+
+                <div style="text-align: center; margin-top: 10px;">
+                    <button id="play-bot" type="button" class="chess-btn" hidden>Доиграть с ботом</button>
+                </div>
             </div>
 
             <!-- Правая колонка: Ходы и развилки (теперь строго справа) -->
@@ -62,8 +68,8 @@
             solutionMoves: JSON.parse(rawMoves)
         };
     </script>
-    
-    
+
+    <script src="{% static 'js/play-bot.js' %}" defer></script>
     <script src="{% static 'js/tactic_detail.js' %}" defer></script>
 </div>
 {% endblock %}

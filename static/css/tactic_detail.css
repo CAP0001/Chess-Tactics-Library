@@ -265,3 +265,29 @@ body.light-theme, html.light-theme {
 .puzzle-sidebar-btn:active {
     transform: translateY(0);
 }
+
+#play-bot {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    background: #8b5cf6;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    transition: background 0.2s;
+}
+
+#play-bot:hover {
+    background: #7c3aed;
+}
+
+#play-bot:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+#play-bot[hidden] {
+    display: none;
+}
