@@ -93,3 +93,30 @@ const PlayBot = (() => {
   
     return { open, close };
   })();
+
+(() => {
+  const btn = document.getElementById('play-bot');
+  const info = document.getElementById('step-info');
+  const list = document.getElementById('moves-list-container');
+  if (!btn || !info || !list) return;
+
+  const SAN = /^(O-O(-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?)[+#]?[!?]*$/;
+
+  function check() {
+    const m = info.textContent.match(/(\d+)\s*из\s*(\d+)/);
+    btn.hidden = !m || m[1] !== m[2];
+  }
+
+  btn.onclick = () => {
+    // берём ходы прямо из списка «Ходы партии»
+    const moves = [...list.querySelectorAll('*')]
+      .filter((el) => !el.children.length)
+      .map((el) => el.textContent.trim())
+      .filter((text) => SAN.test(text))
+      .map((text) => text.replace(/[!?]/g, ''));
+    PlayBot.open(moves);
+  };
+
+  new MutationObserver(check).observe(info, { childList: true, characterData: true, subtree: true });
+  check();
+})();
